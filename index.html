@@ -3986,7 +3986,7 @@ function conseilTableHtml(data){
   var avgTds = (data.matClassAvgs||[]).map(function(a){ return '<td class="moy">'+(a==null?'—':fmt(a))+'</td>'; }).join('');
   var tfoot = '<tfoot><tr class="conseil-moyrow">'
     + '<td></td>'
-    + '<td class="col-nom">MOYENNE DE LA CLASSE</td>'
+    + '<td class="col-nom">MOY. MATIÈRES</td>'
     + '<td></td><td></td><td></td>'
     + avgTds
     + '<td class="moy">'+(data.moyenneClasse==null?'—':fmt(data.moyenneClasse))+'</td>'
