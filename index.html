@@ -3794,11 +3794,24 @@ function viewHistoriqueAbsences(){
     var duree = r.source==='legacy' ? fmtJours(r.dureeJours) : (r.dureeHeures+' h');
     var justifCell = r.statut!=='absent' ? '—' : (r.justifieeValidee ? '<span class="pill pill-good">Justifiée (validée)</span>' : (r.justifiee ? '<span class="pill pill-gold">'+esc(JUSTIF_STATUTS[r.justificatifStatut]||'En attente')+'</span>' : '<span class="pill pill-muted">Non justifiée</span>'));
     if(r.piece && r.piece.dataUrl){ justifCell += ' <a href="'+r.piece.dataUrl+'" target="_blank" rel="noopener" download="'+esc(r.piece.name||'justificatif')+'" class="btn btn-sm btn-ghost" style="display:inline-block;margin-top:3px">'+(r.piece.type==='pdf'?'📄':'🖼️')+' Voir</a>'; }
+    /* Colonne "Justifier / Valider" : pour le directeur/admin, un SEUL menu par ligne qui permet
+       de justifier une absence DIRECTEMENT depuis l'historique (peu importe comment elle a été
+       saisie — appel du jour, par matière ou mensuel), puis de la valider ou la refuser. Évite de
+       devoir rouvrir l'appel pour cocher "Justifiée". 4 états combinés : non justifiée / justifiée
+       en attente / justifiée validée / refusée. */
     var validationCell = '—';
-    if(r.statut==='absent' && r.justifiee){
+    if(r.statut==='absent'){
       if(r.source==='evt' && canValiderJustificatifs()){
-        validationCell = '<select data-hist-evt-justif-statut="'+r.evtId+'|'+r.eleveId+'"><option value="en_attente"'+(r.justificatifStatut==='en_attente'?' selected':'')+'>En attente</option><option value="valide"'+(r.justificatifStatut==='valide'?' selected':'')+'>Validé</option><option value="refuse"'+(r.justificatifStatut==='refuse'?' selected':'')+'>Refusé</option></select>';
-      } else {
+        var etatSel = (!r.justifiee && r.justificatifStatut==='refuse') ? 'refuse'
+                    : (!r.justifiee ? 'non'
+                    : (r.justificatifStatut==='valide' ? 'valide' : 'attente'));
+        validationCell = '<select data-hist-evt-justif-set="'+r.evtId+'|'+r.eleveId+'">'
+          + '<option value="non"'+(etatSel==='non'?' selected':'')+'>Non justifiée</option>'
+          + '<option value="attente"'+(etatSel==='attente'?' selected':'')+'>Justifiée — en attente</option>'
+          + '<option value="valide"'+(etatSel==='valide'?' selected':'')+'>Justifiée — validée</option>'
+          + '<option value="refuse"'+(etatSel==='refuse'?' selected':'')+'>Refusée</option>'
+          + '</select>';
+      } else if(r.justifiee){
         validationCell = esc(JUSTIF_STATUTS[r.justificatifStatut]||'En attente');
       }
     }
@@ -3856,7 +3869,7 @@ function viewHistoriqueAbsences(){
   + '<div class="panel"><h2>Résultats <span class="count">'+filtrees.length+'</span></h2>'
     + '<p class="hint" style="margin-top:0">Total retenu : '+(totalJ+totalNJ)+' h ('+totalJ+' h justifiées validées, '+totalNJ+' h non justifiées / en attente). Les jours en « ancien format » sont comptés en journées, pas en heures.</p>'
     + (filtrees.length
-      ? '<div class="table-wrap"><table><thead><tr><th>Mois</th><th>Sem.</th><th>Date</th><th>Jour</th><th>Élève</th><th>Matière</th><th>Horaire</th><th>Durée</th><th>Statut</th><th>Justificatif</th><th>Validation</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      ? '<div class="table-wrap"><table><thead><tr><th>Mois</th><th>Sem.</th><th>Date</th><th>Jour</th><th>Élève</th><th>Matière</th><th>Horaire</th><th>Durée</th><th>Statut</th><th>Justificatif</th><th>Justifier / Valider</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
       : '<div class="empty">Aucun résultat pour ces filtres.</div>')
   + '</div>';
 }
@@ -4783,7 +4796,7 @@ document.addEventListener('change', function(e){
   if(!writeGuardOk() && (t.dataset.annee || t.id==='logoInput' || t.dataset.path)) return;
   if(!writeGuardOkDonnees() && (t.dataset.classe || t.dataset.eleve || t.dataset.matiere || t.dataset.noteEleve || t.dataset.appelJour || t.dataset.conseilEleve || t.dataset.sheetDate || t.dataset.passageStatut || t.dataset.passageCible || t.hasAttribute('data-eleve-photo')
     || t.dataset.appelStatut || t.dataset.appelPeriode || t.dataset.appelJustifiee || t.dataset.appelMotif || t.dataset.appelObservation || t.dataset.appelPiece || t.dataset.appelJustifStatut
-    || t.dataset.parmatStatut || t.dataset.parmatJustifiee || t.dataset.parmatMotif || t.dataset.parmatObservation || t.dataset.parmatPiece || t.dataset.histEvtJustifStatut
+    || t.dataset.parmatStatut || t.dataset.parmatJustifiee || t.dataset.parmatMotif || t.dataset.parmatObservation || t.dataset.parmatPiece || t.dataset.histEvtJustifStatut || t.dataset.histEvtJustifSet
     || t.dataset.appelMensuelEleve)) return;
 
   if(t.dataset.appelMensuelEleve){
@@ -5010,6 +5023,26 @@ document.addEventListener('change', function(e){
     var parts = t.dataset.histEvtJustifStatut.split('|'); var evtIdT=parts[0], eleveIdT=parts[1];
     var ev = cache.appelsEvt[evtIdT];
     if(ev && ev.eleves && ev.eleves[eleveIdT]){ ev.eleves[eleveIdT].justificatifStatut = t.value; setAppelEvt(ev); render(); }
+    return;
+  }
+  /* Justifier/valider une absence DIRECTEMENT depuis l'historique (menu combiné à 4 états).
+     On écrit justifiee + justificatifStatut puis on persiste SANS passer par setAppelEvt (qui
+     recalculerait la durée depuis les heures début/fin et mettrait à 0 les appels mensuels sans
+     horaire). On préserve donc dureeHeures tel quel. */
+  if(t.dataset.histEvtJustifSet){
+    if(!writeGuardOkDonnees() || !canValiderJustificatifs()) return;
+    var ps = t.dataset.histEvtJustifSet.split('|'); var evtIdS=ps[0], eleveIdS=ps[1];
+    var evS = cache.appelsEvt[evtIdS];
+    if(evS && evS.eleves && evS.eleves[eleveIdS]){
+      var v = t.value;
+      evS.eleves[eleveIdS].justifiee = (v==='attente' || v==='valide');
+      evS.eleves[eleveIdS].justificatifStatut = (v==='valide') ? 'valide' : (v==='refuse' ? 'refuse' : 'en_attente');
+      evS.modifieLe = new Date().toISOString();
+      evS.auteur = (viewerProfile && (viewerProfile.full_name||viewerProfile.identifiant)) || '—';
+      cache.appelsEvt[evtIdS] = evS;
+      dbSet('appelsEvt', evtIdS, evS);
+      render();
+    }
     return;
   }
 });
