@@ -451,6 +451,10 @@ tr.row-absent{background:var(--warn-soft)}
    leur contenu est court. Répartition actuelle : 25 / 6 / 6 / 7 / 7 / 49. La structure et
    les calculs sont inchangés. */
 .bulletin-matieres{table-layout:fixed}
+/* Demande du directeur : tableau des matières quadrillé avec des lignes de grille NOIRES
+   bien visibles sur chaque case (style papier quadrillé / « carreau »). Sélecteur préfixé
+   par .sheet pour l'emporter sur la bordure claire par défaut (.sheet td/.sheet th). */
+.sheet .bulletin-matieres th, .sheet .bulletin-matieres td{border:1px solid #000}
 /* INTITULÉS DE COLONNES : chacun doit tenir sur UNE SEULE ligne (jamais coupé, jamais de
    retour à la ligne), exactement comme le modèle de référence du directeur. Les colonnes
    NB NOTES (11%) et MOY. ÉLÈVE/CLASSE (12-13%) sont assez larges pour que "NB NOTES",
@@ -458,7 +462,9 @@ tr.row-absent{background:var(--warn-soft)}
    qu'aucun intitulé ne repasse à la ligne. La colonne APPRÉCIATION (37%) peut, elle,
    revenir à la ligne pour un texte long (sinon il déborderait) : le texte y passe sur 2
    lignes au lieu d'être coupé. */
-.bulletin-matieres thead th{white-space:nowrap}
+/* Modèle de référence du directeur : les intitulés des colonnes numériques peuvent revenir
+   à la ligne (NB / NOTES, MOY. / ÉLÈVE, MOY. / CLASSE) — proportions 26/9/8/11/11/35. On
+   laisse donc le retour à la ligne normal des en-têtes (pas de nowrap). */
 .bulletin-matieres td:last-child{white-space:normal}
 /* Padding horizontal resserré des en-têtes pour laisser le maximum de place au texte de
    l'intitulé dans sa colonne ; letter-spacing:0 évite d'élargir inutilement. La police
@@ -469,12 +475,41 @@ tr.row-absent{background:var(--warn-soft)}
    la marge et ne touchent pas la bordure, sans élargir ces colonnes (donc sans retoucher
    la colonne MATIÈRE élargie pour les noms longs ni l'APPRÉCIATION à 49%). */
 .bulletin-matieres tbody td.num, .bulletin-matieres tfoot td.num{padding-left:0.3em; padding-right:0.3em}
+/* Demande du directeur : les valeurs des colonnes numériques (Nb notes, Rang, Moy. élève,
+   Moy. classe) et le texte des appréciations par matière à 11px (comme les en-têtes). On
+   l'exprime en em (0.88em de la police du tableau = 11px à la taille normale 14px) pour que
+   ça reste proportionnel quand le bulletin se réduit pour les classes à nombreuses matières. */
+.bulletin-matieres tbody td.num, .bulletin-matieres tbody td:last-child{font-size:0.88em}
 .sheet td, .sheet th{border:1px solid var(--line)}
 .sheet tbody td.num, .sheet tfoot td.num{text-align:center}
 .sheet thead th.col-centre{text-align:center}
 .sheet tfoot td{font-weight:700; background:var(--gold-soft)}
 .sheet .matiere-nom{font-weight:700; text-transform:uppercase; font-size:0.8214em}
 .sheet .ens-nom{color:var(--ink-soft); font-size:0.8214em}
+/* ===== Style "quadrillé / carreau" du bulletin (demande du directeur) =====
+   1) Tableau des matières : en-têtes de colonnes ET ligne "Moyenne générale" sur fond GRIS
+      CLAIR (au lieu du bleu / doré) ; les bordures noires 1px sont déjà posées plus haut. */
+.sheet .bulletin-wrap{border:none; border-radius:0; overflow:visible}
+.sheet .bulletin-matieres thead th{background:#ececec; color:var(--ink); border:1px solid #000}
+.sheet .bulletin-matieres tfoot td{background:#ececec; border:1px solid #000}
+/* 2) Bloc "Appréciation du conseil de classe" + "Signature & cachet" transformé en vrai
+      tableau quadrillé noir : chaque libellé et chaque valeur dans sa propre case bordée de
+      noir ; les titres sur fond gris clair ; les champs de saisie perdent leur cadre
+      arrondi et remplissent entièrement leur case (ils restent modifiables à l'écran). */
+.sheet .sheet-conseil{border:1px solid #000; border-radius:0; overflow:visible}
+.sheet .sheet-conseil > div{padding:0}
+.sheet .sheet-conseil .left{border-right:1px solid #000}
+.sheet .sheet-conseil .ttl{background:#ececec; color:var(--ink); border-bottom:1px solid #000; padding:0.5em 0.7em; margin:0; text-align:center; font-size:0.7857em}
+.sheet .sheet-conseil .cline{display:grid; grid-template-columns:0.95fr 1.65fr; gap:0; border-top:1px solid #000; padding:0; align-items:stretch}
+.sheet .sheet-conseil .cline:first-of-type{border-top:none}
+.sheet .sheet-conseil .cline > span{padding:0.45em 0.6em; border-right:1px solid #000; display:flex; align-items:center; font-weight:600; width:auto}
+.sheet .sheet-conseil .cline input, .sheet .sheet-conseil .cline textarea{border:none; border-radius:0; background:transparent; width:100%; padding:0.45em 0.6em; resize:none; font-family:inherit; color:var(--ink)}
+.sheet .sheet-conseil .sig-col{min-height:5.5em}
+/* 3) Bilan annuel (Trimestre 3 : Absences, Moyennes T1/T2/T3, Moyenne annuelle, Position) :
+      harmonisé en quadrillé noir comme le reste — cadres carrés, bordures noires 1px sur
+      chaque case (au lieu des cadres arrondis clairs). */
+.sheet .bilan-annuel .table-wrap{border:none; border-radius:0; overflow:visible}
+.sheet .bilan-annuel td, .sheet .bilan-annuel th{border:1px solid #000}
 /* ===== Appel mensuel ===== */
 .am-head{margin-bottom:12px}
 .am-title{font-family:"Fraunces",serif; font-weight:700; font-size:18px; color:var(--ink)}
@@ -521,7 +556,7 @@ tr.row-absent{background:var(--warn-soft)}
    (noir d'encre), sans gras. On force la couleur du texte saisi et de la suggestion
    automatique (placeholder) en noir d'encre au lieu du gris clair par défaut du navigateur. */
 .sheet .cline textarea[data-conseil-field="appreciationGlobale"],
-.sheet .cline textarea[data-conseil-field="conduite"]{color:var(--ink)}
+.sheet .cline textarea[data-conseil-field="conduite"]{color:var(--ink); font-size:0.88em}
 .sheet .cline textarea[data-conseil-field="appreciationGlobale"]::placeholder,
 .sheet .cline textarea[data-conseil-field="conduite"]::placeholder{color:var(--ink); opacity:1}
 .sheet .seal{width:5.1429em; height:5.1429em; border-radius:50%; border:2px solid var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center; text-align:center; font-size:0.6429em; font-weight:700; text-transform:uppercase; letter-spacing:.02em; margin:0 auto 0.5714em; opacity:.6; transform:rotate(-8deg)}
@@ -4075,7 +4110,14 @@ function renderSheet(e, classeId, tri){
   var dateBulletin = conseil.date || todayISO();
   var annStats = tri===3 ? statsAnnuelle(classeId) : null;
   var heuresTri = calcHeuresEleve(e.id, {trimestre:tri});
-  var absTexte = heuresTri.nonJustifiees + ' heure(s)';
+  /* Règle du directeur : Absences affichées sur le bulletin = TOTAL des absences du trimestre
+     − heures JUSTIFIÉES, jamais négatif (minimum 0). On somme toutes les absences du trimestre
+     (tous mois confondus, via calcHeuresEleve filtré par trimestre) puis on retranche les
+     heures justifiées. La case "Absences" ET l'appréciation "Absences & Conduite" utilisent
+     ce même résultat. (Mathématiquement égal aux heures non justifiées, mais écrit comme une
+     soustraction explicite, conforme à la règle demandée.) */
+  var absBulletin = Math.max(0, heuresTri.total - heuresTri.justifiees);
+  var absTexte = absBulletin + ' heure(s)';
 
   var school = cache.school;
   var crest = school.logo ? '<img class="sheet-crest" src="'+school.logo+'" alt="">' : '<div class="sheet-crest-ph">'+ICONS.etablissement+'</div>';
@@ -4126,8 +4168,8 @@ function renderSheet(e, classeId, tri){
       + photo
     + '</div>'
     + (mats.length
-      ? '<div class="table-wrap"><table class="bulletin-matieres">'
-        + '<colgroup><col style="width:20%"><col style="width:11%"><col style="width:7%"><col style="width:12%"><col style="width:13%"><col style="width:37%"></colgroup>'
+      ? '<div class="table-wrap bulletin-wrap"><table class="bulletin-matieres">'
+        + '<colgroup><col style="width:26%"><col style="width:9%"><col style="width:8%"><col style="width:11%"><col style="width:11%"><col style="width:35%"></colgroup>'
         + '<thead><tr><th>Matière</th><th>Nb notes</th><th class="col-centre">Rang</th><th class="col-centre">Moy. élève</th><th class="col-centre">Moy. classe</th><th>Appréciation</th></tr></thead>'
         + '<tbody>'+rows+'</tbody>'
         + '<tfoot><tr><td colspan="2">Moyenne générale</td><td class="num tabnum">'+(rangGen?ordinal(rangGen):'—')+'</td><td class="num tabnum">'+fmt(moyGen)+'</td><td class="num tabnum">'+fmt(gen.moyenneClasse)+'</td><td></td></tr></tfoot>'
@@ -4138,8 +4180,8 @@ function renderSheet(e, classeId, tri){
       + '<div class="left">'
         + '<div class="ttl">Appréciation du conseil de classe</div>'
         + '<div class="cline"><span>Absences</span><input type="text" class="num tabnum" value="'+esc(absTexte)+'" readonly></div>'
-        + '<div class="cline" style="align-items:flex-start"><span>Appréciation globale</span><textarea rows="2" data-conseil-eleve="'+e.id+'" data-conseil-field="appreciationGlobale" placeholder="'+esc(suggestAppreciationGlobale(moyGen, tri))+'"'+dis+'>'+esc(conseil.appreciationGlobale)+'</textarea></div>'
-        + '<div class="cline" style="align-items:flex-start"><span>Absences &amp; Conduite</span><textarea rows="2" data-conseil-eleve="'+e.id+'" data-conseil-field="conduite" placeholder="'+esc(suggestConduite(heuresTri.nonJustifiees, tri))+'"'+dis+'>'+esc(conseil.conduite)+'</textarea></div>'
+        + '<div class="cline"><span>Appréciation globale</span><textarea rows="2" data-conseil-eleve="'+e.id+'" data-conseil-field="appreciationGlobale" placeholder="'+esc(suggestAppreciationGlobale(moyGen, tri))+'"'+dis+'>'+esc(conseil.appreciationGlobale)+'</textarea></div>'
+        + '<div class="cline"><span>Absences &amp; Conduite</span><textarea rows="2" data-conseil-eleve="'+e.id+'" data-conseil-field="conduite" placeholder="'+esc(suggestConduite(absBulletin, tri))+'"'+dis+'>'+esc(conseil.conduite)+'</textarea></div>'
         + (tri===3 ? '<div class="cline"><span>Décision du conseil de classe</span><input type="text" data-conseil-eleve="'+e.id+'" data-conseil-field="decision" value="'+esc(conseil.decision)+'" placeholder="'+esc(suggestDecisionConseil(moyGen)||'Ex. Admis(e)')+'"'+dis+'></div>' : '')
       + '</div>'
       + '<div class="sig-col">'
@@ -4156,13 +4198,16 @@ function renderBilanAnnuel(e, conseilT3, annStats, heuresTri){
   var rangAnnuel = annStats.ranks[e.id];
   var t1 = annStats.t1[e.id], t2 = annStats.t2[e.id], t3 = annStats.t3[e.id];
   var heuresAnnuelle = calcHeuresEleve(e.id, {});
+  /* Même règle que la case "Absences" : total − justifiées, min 0 (trimestre 3 et annuel). */
+  var absBulletinT3 = Math.max(0, heuresTri.total - heuresTri.justifiees);
+  var absBulletinAnnuel = Math.max(0, heuresAnnuelle.total - heuresAnnuelle.justifiees);
   var classeEleve = cache.classes.find(function(c){ return c.id===e.classeId; });
   var est9e = classeEleve && classeEleve.niveau === '9e';
   return ''
   + '<div class="bilan-annuel">'
     + '<div class="table-wrap"><table><tbody>'
-      + '<tr><td>Absences Trimestre 3</td><td class="num tabnum">'+heuresTri.nonJustifiees+' heure(s)</td></tr>'
-      + '<tr><td>Absences Annuelle</td><td class="num tabnum">'+heuresAnnuelle.nonJustifiees+' heure(s)</td></tr>'
+      + '<tr><td>Absences Trimestre 3</td><td class="num tabnum">'+absBulletinT3+' heure(s)</td></tr>'
+      + '<tr><td>Absences Annuelle</td><td class="num tabnum">'+absBulletinAnnuel+' heure(s)</td></tr>'
       + '<tr><td>Position de l\'élève</td><td class="num tabnum">'+(rangAnnuel?ordinal(rangAnnuel):'—')+'</td></tr>'
     + '</tbody></table></div>'
     + '<div class="table-wrap"><table><tbody>'
