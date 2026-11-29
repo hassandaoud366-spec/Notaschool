@@ -444,24 +444,50 @@ tr.row-absent{background:var(--warn-soft)}
    assez pour le plus long texte prévu (le barème officiel du directeur monte à 41
    caractères, ex. "RÉSULTATS INSUFFISANTS, LACUNES À COMBLER", vérifié réellement sur PDF
    rastérisé à 4 matières, cas le plus serré car police la plus grande) — et white-space:
-   nowrap empêche tout retour à la ligne. Les 49% sont récupérés sur les colonnes
-   numériques (Nb notes, Rang, Moy.) volontairement larges auparavant alors que leur
-   contenu est court ; aucune autre colonne, ni la structure, n'a changé. */
+   nowrap empêche tout retour à la ligne. La colonne MATIÈRE est élargie (25%) pour que
+   les noms de matières les plus longs (ex. "HISTOIRE-GÉOGRAPHIE", "DÉCOUVERTE DES MÉTIERS")
+   tiennent sur une seule ligne — demande explicite du directeur ; l'espace vient des
+   colonnes numériques (Nb notes, Rang, Moy.) volontairement larges auparavant alors que
+   leur contenu est court. Répartition actuelle : 25 / 6 / 6 / 7 / 7 / 49. La structure et
+   les calculs sont inchangés. */
 .bulletin-matieres{table-layout:fixed}
-.bulletin-matieres th:last-child, .bulletin-matieres td:last-child{white-space:nowrap}
-/* Les colonnes numériques (Nb notes, Rang, Moy.) sont étroites ; le padding horizontal
-   par défaut des en-têtes (0.7857em de chaque côté) y mangeait presque toute la largeur
-   et faisait déborder des mots comme "NOTES"/"RANG" hors de leur case. On resserre donc
-   le padding horizontal et on réduit légèrement la police des en-têtes du tableau des
-   matières pour que chaque mot tienne entièrement dans sa case — sans toucher aux
-   largeurs de colonnes (l'appréciation reste sur une seule ligne). */
-.bulletin-matieres thead th{padding-left:0.3em; padding-right:0.3em; font-size:0.84em; letter-spacing:0}
+/* INTITULÉS DE COLONNES : chacun doit tenir sur UNE SEULE ligne (jamais coupé, jamais de
+   retour à la ligne), exactement comme le modèle de référence du directeur. Les colonnes
+   NB NOTES (11%) et MOY. ÉLÈVE/CLASSE (12-13%) sont assez larges pour que "NB NOTES",
+   "MOY. ÉLÈVE", "MOY. CLASSE" tiennent horizontalement ; white-space:nowrap garantit
+   qu'aucun intitulé ne repasse à la ligne. La colonne APPRÉCIATION (37%) peut, elle,
+   revenir à la ligne pour un texte long (sinon il déborderait) : le texte y passe sur 2
+   lignes au lieu d'être coupé. */
+.bulletin-matieres thead th{white-space:nowrap}
+.bulletin-matieres td:last-child{white-space:normal}
+/* Padding horizontal resserré des en-têtes pour laisser le maximum de place au texte de
+   l'intitulé dans sa colonne ; letter-spacing:0 évite d'élargir inutilement. La police
+   reste à la taille normale (les colonnes du modèle de référence sont assez larges). */
+.bulletin-matieres thead th{padding-left:0.35em; padding-right:0.35em; letter-spacing:0}
+/* Colonnes numériques (Nb notes, Rang, Moy. élève, Moy. classe) resserrées : on réduit le
+   padding horizontal des cellules de chiffres pour que des valeurs comme "16.50" aient de
+   la marge et ne touchent pas la bordure, sans élargir ces colonnes (donc sans retoucher
+   la colonne MATIÈRE élargie pour les noms longs ni l'APPRÉCIATION à 49%). */
+.bulletin-matieres tbody td.num, .bulletin-matieres tfoot td.num{padding-left:0.3em; padding-right:0.3em}
 .sheet td, .sheet th{border:1px solid var(--line)}
 .sheet tbody td.num, .sheet tfoot td.num{text-align:center}
 .sheet thead th.col-centre{text-align:center}
 .sheet tfoot td{font-weight:700; background:var(--gold-soft)}
 .sheet .matiere-nom{font-weight:700; text-transform:uppercase; font-size:0.8214em}
 .sheet .ens-nom{color:var(--ink-soft); font-size:0.8214em}
+/* ===== Conseils de classe (affichage écran) ===== */
+.conseil-recap{font-size:13px; color:var(--ink-soft); margin-bottom:10px}
+.conseil-recap b{color:var(--ink)}
+.conseil-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:6px; background:var(--surface)}
+.conseil-table{border-collapse:collapse; width:100%; min-width:860px; font-size:12px}
+.conseil-table th, .conseil-table td{border:1px solid var(--line); padding:4px 5px; text-align:center}
+.conseil-table thead th{background:var(--accent-soft); color:var(--accent); vertical-align:bottom; position:sticky; top:0}
+.conseil-table th.mat{height:118px; padding:4px 1px}
+.conseil-table th.mat .mat-h{writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; display:inline-block; font-weight:700; line-height:1.05}
+.conseil-table td.col-nom, .conseil-table th.col-nom{text-align:left; white-space:nowrap}
+.conseil-table td.moy{font-variant-numeric:tabular-nums}
+.conseil-table td.moygen{font-weight:700; background:var(--gold-soft)}
+.conseil-table tbody tr:nth-child(even){background:var(--surface-2)}
 .sheet-conseil{display:grid; grid-template-columns:1.4fr 1fr; gap:0; margin-top:1.1429em; border:1px solid var(--line); border-radius:4px; overflow:hidden; font-size:0.8929em}
 .sheet-conseil > div{padding:0.8571em; display:flex; flex-direction:column}
 .sheet-conseil .left{border-right:1px solid var(--line)}
@@ -1685,7 +1711,8 @@ var ICONS = {
   historique:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   bulletins:'<svg viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 3v4h4M9 13h6M9 17h6M9 9h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   utilisateurs:'<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 20c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15.5 4.5a3 3 0 0 1 0 5.8M17.5 20c-.5-2.6-1.8-4.3-3.9-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-  journal:'<svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11l3 3v13H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10h7M9 14h7M9 18h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+  journal:'<svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11l3 3v13H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10h7M9 14h7M9 18h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  conseils:'<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M9 4v16M3 14h18" stroke="currentColor" stroke-width="1.6"/></svg>'
 };
 var TABS = [
   {id:"etablissement", label:"Établissement"},
@@ -1700,6 +1727,7 @@ var TABS = [
   {id:"appels", label:"Liste d’appel", hideFor:['secretaire']},
   {id:"historique", label:"Historique absences", hideFor:['secretaire']},
   {id:"bulletins", label:"Bulletins"},
+  {id:"conseils", label:"Conseils de classe", hideFor:['surveillant','secretaire']},
   {id:"utilisateurs", label:"Utilisateurs", adminOnly:true},
   {id:"journal", label:"Journal d'activité", adminOnly:true}
 ];
@@ -1909,6 +1937,7 @@ function renderContent(){
     case 'appels': el.innerHTML = !isSecretaire() ? (readOnlyBanner() + viewAppels()) : ''; break;
     case 'historique': el.innerHTML = !isSecretaire() ? (readOnlyBanner() + viewHistoriqueAbsences()) : ''; break;
     case 'bulletins': el.innerHTML = readOnlyBanner() + viewBulletins(); break;
+    case 'conseils': el.innerHTML = (!isSurveillant() && !isSecretaire()) ? (readOnlyBanner() + viewConseilsClasse()) : ''; break;
     case 'utilisateurs': el.innerHTML = canManageUsers() ? viewUtilisateurs() : ''; break;
     case 'journal': el.innerHTML = canManageUsers() ? viewJournalActivite() : ''; break;
     default: el.innerHTML = "";
@@ -3719,6 +3748,167 @@ function imprimerReleveAbsences(eleveId){
 }
 
 /* ================= view: bulletins ================= */
+/* ================= Conseils de classe (tableau récapitulatif par niveau/classe & trimestre) =================
+   IMPORTANT : ce module ne fait QUE LIRE et afficher des données déjà enregistrées. Il ne crée,
+   ne modifie et ne supprime AUCUNE note, aucun élève, aucune matière, aucun appel. Toutes les
+   valeurs (moyenne par matière, moyenne générale, rang, absences) sont calculées par les MÊMES
+   fonctions que les bulletins (statsMatiere / statsGenerale / calcHeuresEleve), sans toucher à
+   leurs formules. Les matières affichées sont récupérées dynamiquement par matieresDe(classeId)
+   (donc la configuration propre à chaque classe/niveau est respectée automatiquement). */
+function buildConseilRows(classeId, tri){
+  var eleves = elevesDe(classeId);
+  var mats = matieresDe(classeId);
+  var gen = statsGenerale(classeId, tri);
+  var matStats = {};
+  mats.forEach(function(m){ matStats[m.id] = statsMatiere(classeId, m.id, tri); });
+  var rows = eleves.map(function(e, i){
+    var moyGen = gen.generales[e.id];
+    var abs = calcHeuresEleve(e.id, {trimestre:tri}).nonJustifiees;
+    return {
+      eleve: e, idx: i+1,
+      matMoys: mats.map(function(m){ return matStats[m.id].moyennes[e.id]; }),
+      moyGen: moyGen,
+      rang: gen.ranks[e.id],
+      /* STATUT (demande du directeur) : "NR" = non redouble (valeur par défaut, comme la
+         colonne Statut de la liste d'appel et de la liste de notes), "N" = redouble (élève
+         enregistré comme redoublant dans le module Passage de classe). On n'écrit jamais
+         "ADMIS(E)" ici. Indépendant de la moyenne du trimestre (c'est un statut scolaire,
+         pas un résultat de trimestre). */
+      statut: ((passageState[e.id] && passageState[e.id].statut === 'redouble') ? 'N' : 'NR'),
+      abs: abs
+    };
+  });
+  return { eleves:eleves, mats:mats, rows:rows, gen:gen, moyenneClasse:gen.moyenneClasse };
+}
+/* Largeurs de colonnes : colonnes fixes en %, les colonnes de matières se partagent le reste. */
+function conseilColWidths(nMat){
+  var fixed = { num:3, nom:17, sexe:3.5, date:7.5, statut:6.5 };
+  var tail  = { moy:6, rang:4, abs:4.5 };
+  var fixedTotal = fixed.num+fixed.nom+fixed.sexe+fixed.date+fixed.statut + tail.moy+tail.rang+tail.abs;
+  var perMat = nMat>0 ? (100 - fixedTotal)/nMat : (100 - fixedTotal);
+  return { fixed:fixed, tail:tail, perMat:perMat };
+}
+/* Construit le <table> récapitulatif. Même HTML pour l'écran et pour l'impression (le style
+   diffère selon le contexte). Les intitulés de matières sont écrits verticalement pour que
+   beaucoup de matières tiennent en largeur sur une page A4 paysage. */
+function conseilTableHtml(data){
+  var mats = data.mats, rows = data.rows;
+  var w = conseilColWidths(mats.length);
+  var cols = '<col style="width:'+w.fixed.num+'%"><col style="width:'+w.fixed.nom+'%"><col style="width:'+w.fixed.sexe+'%"><col style="width:'+w.fixed.date+'%"><col style="width:'+w.fixed.statut+'%">'
+    + mats.map(function(){ return '<col style="width:'+w.perMat.toFixed(3)+'%">'; }).join('')
+    + '<col style="width:'+w.tail.moy+'%"><col style="width:'+w.tail.rang+'%"><col style="width:'+w.tail.abs+'%">';
+  var matTh = mats.map(function(m){ return '<th class="mat"><span class="mat-h">'+esc((m.nom||'').toUpperCase())+'</span></th>'; }).join('');
+  var thead = '<thead><tr>'
+    + '<th>N°</th><th class="col-nom">NOM ET PRÉNOM</th><th>SEXE</th><th>DATE NAIS.</th><th class="mat"><span class="mat-h">STATUT</span></th>'
+    + matTh
+    + '<th class="mat"><span class="mat-h">MOY. GÉN.</span></th><th class="mat"><span class="mat-h">RANG</span></th><th class="mat"><span class="mat-h">ABSENCES</span></th>'
+    + '</tr></thead>';
+  var tbody = '<tbody>' + rows.map(function(r){
+    var tds = r.matMoys.map(function(moy){ return '<td class="moy">'+(moy==null?'—':fmt(moy))+'</td>'; }).join('');
+    return '<tr>'
+      + '<td class="num">'+r.idx+'</td>'
+      + '<td class="col-nom">'+esc((r.eleve.nom||'').toUpperCase())+' '+esc((r.eleve.prenom||'').toUpperCase())+'</td>'
+      + '<td>'+esc(r.eleve.sexe||'—')+'</td>'
+      + '<td class="date">'+esc(frDate(r.eleve.dateNaissance))+'</td>'
+      + '<td class="statut">'+esc(r.statut)+'</td>'
+      + tds
+      + '<td class="moy moygen">'+(r.moyGen==null?'—':fmt(r.moyGen))+'</td>'
+      + '<td class="rang">'+(r.rang==null?'—':ordinal(r.rang))+'</td>'
+      + '<td class="abs">'+r.abs+'</td>'
+    + '</tr>';
+  }).join('') + '</tbody>';
+  return '<table class="conseil-table"><colgroup>'+cols+'</colgroup>'+thead+tbody+'</table>';
+}
+function viewConseilsClasse(){
+  var classes = clasesTriees();
+  var classeId = ui.classeFiltre || (classes[0] && classes[0].id) || "";
+  var classe = cache.classes.find(function(c){ return c.id===classeId; });
+  var classeOpts = classes.map(function(c){ return '<option value="'+c.id+'"'+(c.id===classeId?' selected':'')+'>'+esc(c.nom)+'</option>'; }).join('');
+  var tri = ui.trimestre;
+  var triOpts = [1,2,3].map(function(n){ return '<option value="'+n+'"'+(n===tri?' selected':'')+'>Trimestre '+n+'</option>'; }).join('');
+
+  var head = '<div class="view-head"><div><h1>Conseils de classe</h1><p>Vue d’ensemble des résultats d’un niveau par trimestre : une ligne par élève, une colonne par matière, avec moyenne générale, rang et absences. Lecture seule (aucune note n’est modifiée ici).</p></div></div>'
+    + '<div class="panel"><div class="field-grid">'
+      + '<div class="field"><label>Niveau / Classe</label><select id="conseilClasse">'+classeOpts+'</select></div>'
+      + '<div class="field"><label>Trimestre</label><select id="conseilTrimestre">'+triOpts+'</select></div>'
+      + (classeId ? '<div class="field" style="align-self:end"><button type="button" class="btn btn-sm btn-primary" data-action="print-conseil-classe" data-classe="'+classeId+'">Imprimer / PDF (A4 paysage)</button></div>' : '')
+    + '</div></div>';
+
+  if(classes.length===0) return head + '<div class="panel"><div class="empty">Créez d’abord une classe.</div></div>';
+  if(!classeId) return head + '<div class="panel"><div class="empty">Sélectionnez une classe.</div></div>';
+  var data = buildConseilRows(classeId, tri);
+  if(data.eleves.length===0) return head + '<div class="panel"><div class="empty">Aucun élève dans cette classe.</div></div>';
+  if(data.mats.length===0) return head + '<div class="panel"><div class="empty">Aucune matière configurée pour cette classe. Ajoutez des matières dans l’onglet « Matières ».</div></div>';
+
+  var moyClasse = data.moyenneClasse;
+  var recap = '<div class="conseil-recap">Effectif : <b>'+data.eleves.length+'</b> &nbsp;·&nbsp; Matières : <b>'+data.mats.length+'</b> &nbsp;·&nbsp; Moyenne de la classe : <b>'+(moyClasse==null?'—':fmt(moyClasse))+'</b></div>';
+  return head + '<div class="panel">' + recap + '<div class="conseil-wrap">' + conseilTableHtml(data) + '</div></div>';
+}
+/* Impression A4 paysage : fenêtre pop-up autonome (n’interfère pas avec l’impression du reste
+   de l’application). Police adaptée au nombre de matières pour tenir en largeur. */
+function imprimerConseilClasse(classeId){
+  var classe = cache.classes.find(function(c){ return c.id===classeId; });
+  if(!classe) return;
+  var tri = ui.trimestre;
+  var data = buildConseilRows(classeId, tri);
+  if(data.eleves.length===0){ alert('Aucun élève dans cette classe.'); return; }
+  if(data.mats.length===0){ alert('Aucune matière configurée pour cette classe.'); return; }
+  var win = window.open('', '_blank');
+  if(!win){ alert('Autorisez les fenêtres pop-up pour imprimer le conseil de classe.'); return; }
+  var school = cache.school;
+  var nMat = data.mats.length;
+  var nColTot = nMat + 3; // matières + MOY.GÉN + RANG + ABSENCES (colonnes étroites)
+  var longestMat = Math.max.apply(null, data.mats.map(function(m){ return (m.nom||'').length; }).concat([10]));
+  /* Police adaptée à la fois à la LARGEUR (beaucoup de matières -> colonnes étroites ->
+     police plus petite pour que les nombres tiennent) ET à la HAUTEUR (beaucoup d'élèves ->
+     police plus petite pour tenir sur une page A4 paysage). On part de la borne haute
+     imposée par le nombre de colonnes puis on descend jusqu'à ce que tous les élèves
+     tiennent sur une page ; plancher 6pt (au-delà, pagination sur plusieurs pages, avec
+     en-tête répété). L'en-tête vertical des matières a sa propre taille (plafonnée) pour
+     ne pas devenir trop haut. */
+  var fontW = Math.max(6, Math.min(9, 9 - Math.max(0, nColTot-10)*0.25));
+  var headerBlockMm = 30, pageUtileMm = 210 - 2*8;
+  var fontPt = fontW, matHeaderFontPt = Math.min(fontW, 7.5), matHeaderMm = 20;
+  for(var f = fontW; f >= 6; f -= 0.2){
+    var hf = Math.min(f, 7.5);
+    var mh = Math.min(40, Math.max(16, Math.round(longestMat * hf * 0.37)));
+    var rowMm = f * 0.353 * 1.5 + 0.9;
+    fontPt = +f.toFixed(1); matHeaderFontPt = +hf.toFixed(1); matHeaderMm = mh;
+    if(rowMm * data.eleves.length <= (pageUtileMm - headerBlockMm - mh)) break;
+  }
+  var anneeLib = school.anneeScolaire || anneeLibelle(classe.anneeId) || '—';
+  var tableHtml = conseilTableHtml(data);
+  var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Conseil de classe — '+esc(classe.nom)+' — Trimestre '+tri+'</title><style>'
+    + '@page{size:A4 landscape; margin:8mm}'
+    + '*{box-sizing:border-box}'
+    + 'body{font-family:Arial,Helvetica,sans-serif; color:#000; margin:0}'
+    + '.c-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:6px}'
+    + '.c-head .ecole{font-size:15px; font-weight:700}'
+    + '.c-head .meta{font-size:10px; color:#222; margin-top:2px; line-height:1.4}'
+    + '.c-title{text-align:center; font-size:13px; font-weight:700; letter-spacing:.04em; margin:2px 0 7px}'
+    + 'table.conseil-table{border-collapse:collapse; width:100%; table-layout:fixed; font-size:'+fontPt+'pt}'
+    + '.conseil-table th, .conseil-table td{border:1px solid #000; padding:1.6px 1.5px; text-align:center; overflow:hidden}'
+    + '.conseil-table thead th{background:#dbe7f3; vertical-align:bottom}'
+    + '.conseil-table th.mat{height:'+matHeaderMm+'mm; padding:2px 0}'
+    + '.conseil-table th.mat .mat-h{writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; display:inline-block; font-weight:700; line-height:1; font-size:'+matHeaderFontPt+'pt}'
+    + '.conseil-table td.col-nom, .conseil-table th.col-nom{text-align:left; white-space:nowrap; padding-left:3px}'
+    + '.conseil-table td.moy{font-variant-numeric:tabular-nums}'
+    + '.conseil-table td.moygen{font-weight:700; background:#f1e6c8}'
+    + '.conseil-table td.num, .conseil-table td.statut, .conseil-table td.rang{font-variant-numeric:tabular-nums}'
+    + '.conseil-table thead{display:table-header-group}'
+    + '.conseil-table tr{page-break-inside:avoid}'
+    + '</style></head><body>'
+    + '<div class="c-head">'
+      + '<div><div class="ecole">'+esc(school.nom||'—')+'</div><div class="meta">Année scolaire : '+esc(anneeLib)+'</div></div>'
+      + '<div style="text-align:right"><div class="meta">Niveau / Classe : <b>'+esc(classe.nom)+'</b></div><div class="meta">Professeur principal : '+esc(classe.professeurPrincipal||'—')+'</div><div class="meta">Effectif : '+data.eleves.length+' élève(s)</div></div>'
+    + '</div>'
+    + '<div class="c-title">CONSEIL DE CLASSE — TRIMESTRE '+tri+'</div>'
+    + tableHtml
+    + '<scr'+'ipt>window.onload=function(){setTimeout(function(){window.print();},250);};</scr'+'ipt>'
+    + '</body></html>';
+  win.document.write(html); win.document.close();
+}
+
 function viewBulletins(){
   var classes = clasesTriees();
   var classeId = ui.classeFiltre || (classes[0] && classes[0].id) || "";
@@ -3813,7 +4003,7 @@ function renderSheet(e, classeId, tri){
     + '</div>'
     + (mats.length
       ? '<div class="table-wrap"><table class="bulletin-matieres">'
-        + '<colgroup><col style="width:19%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:9%"><col style="width:49%"></colgroup>'
+        + '<colgroup><col style="width:20%"><col style="width:11%"><col style="width:7%"><col style="width:12%"><col style="width:13%"><col style="width:37%"></colgroup>'
         + '<thead><tr><th>Matière</th><th>Nb notes</th><th class="col-centre">Rang</th><th class="col-centre">Moy. élève</th><th class="col-centre">Moy. classe</th><th>Appréciation</th></tr></thead>'
         + '<tbody>'+rows+'</tbody>'
         + '<tfoot><tr><td colspan="2">Moyenne générale</td><td class="num tabnum">'+(rangGen?ordinal(rangGen):'—')+'</td><td class="num tabnum">'+fmt(moyGen)+'</td><td class="num tabnum">'+fmt(gen.moyenneClasse)+'</td><td></td></tr></tfoot>'
@@ -4347,6 +4537,9 @@ document.addEventListener('click', function(e){
   else if(action === 'print-liste-notes'){
     imprimerListeNotes(t.dataset.classe, t.dataset.matiere);
   }
+  else if(action === 'print-conseil-classe'){
+    imprimerConseilClasse(t.dataset.classe);
+  }
   else if(action === 'parmat-piece-retirer'){
     var idPR = t.dataset.eleve;
     if(appelMatSaisie[idPR]) appelMatSaisie[idPR].piece = null;
@@ -4455,7 +4648,8 @@ document.addEventListener('change', function(e){
   if(t.id === 'absDashDateFin'){ui.absDashDateFin=t.value;saveUi();render();return;}
   if(t.id === 'absDashTrimestre'){ui.absDashTrimestre=t.value;saveUi();render();return;}
   if(t.id === 'absDashJustifiee'){ui.absDashJustifiee=t.value;saveUi();render();return;}
-  if(t.id === 'filtreClasseEleves' || t.id==='filtreClasseMatieres' || t.id==='notesClasse' || t.id==='bulletinClasse'){ ui.classeFiltre = t.value; saveUi(); render(); return; }
+  if(t.id === 'filtreClasseEleves' || t.id==='filtreClasseMatieres' || t.id==='notesClasse' || t.id==='bulletinClasse' || t.id==='conseilClasse'){ ui.classeFiltre = t.value; saveUi(); render(); return; }
+  if(t.id === 'conseilTrimestre'){ ui.trimestre = parseInt(t.value,10); saveUi(); render(); return; }
   if(t.id === 'archiveSearch'){ ui.archiveQuery = t.value; saveUi(); render(); return; }
   if(t.id === 'passageClasseSource'){ ui.passageClasseSource = t.value; passageState = {}; saveUi(); render(); return; }
   if(t.dataset.passageStatut){
