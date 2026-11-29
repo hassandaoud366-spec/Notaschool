@@ -475,6 +475,27 @@ tr.row-absent{background:var(--warn-soft)}
 .sheet tfoot td{font-weight:700; background:var(--gold-soft)}
 .sheet .matiere-nom{font-weight:700; text-transform:uppercase; font-size:0.8214em}
 .sheet .ens-nom{color:var(--ink-soft); font-size:0.8214em}
+/* ===== Appel mensuel ===== */
+.am-head{margin-bottom:12px}
+.am-title{font-family:"Fraunces",serif; font-weight:700; font-size:18px; color:var(--ink)}
+.am-title .am-tri{font-family:inherit; font-weight:600; font-size:13px; color:var(--accent)}
+.am-sub{font-size:13px; color:var(--ink-soft); margin-top:4px; max-width:70ch}
+.mois-chips{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px}
+.mois-chip{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:7px 15px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; transition:background .12s, border-color .12s}
+.mois-chip:hover{border-color:var(--accent)}
+.mois-chip.actif{background:var(--accent); border-color:var(--accent); color:#fff}
+.am-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:6px; background:var(--surface)}
+.am-table{border-collapse:collapse; width:100%; min-width:680px; font-size:13px}
+.am-table th, .am-table td{border:1px solid var(--line); padding:7px 9px; text-align:center}
+.am-table thead th{background:var(--accent-soft); color:var(--accent); font-weight:700}
+.am-table td.nom, .am-table th.nom{text-align:left; white-space:nowrap; font-weight:600}
+.am-table tbody tr:nth-child(even){background:var(--surface-2)}
+.am-input{width:84px; border:1px solid var(--line); background:var(--bg); border-radius:6px; padding:5px 7px; font-family:inherit; font-size:13px; text-align:center}
+.am-input:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+.am-table td.am-tot{font-weight:700}
+.am-table td.am-autres{color:var(--ink-soft)}
+.am-table tfoot td{background:var(--gold-soft); font-weight:700}
+.am-table .am-foot-lbl{text-align:right}
 /* ===== Conseils de classe (affichage écran) ===== */
 .conseil-recap{font-size:13px; color:var(--ink-soft); margin-bottom:10px}
 .conseil-recap b{color:var(--ink)}
@@ -496,14 +517,13 @@ tr.row-absent{background:var(--warn-soft)}
 .sheet .cline{display:flex; justify-content:space-between; gap:0.7143em; padding:0.3571em 0; border-top:1px solid var(--line)}
 .sheet .cline:first-of-type{border-top:none}
 .sheet .cline input, .sheet .cline textarea{border:1px solid var(--line); background:var(--bg); border-radius:6px; padding:0.2857em 0.5em; font-size:0.8571em; font-family:inherit; width:62%}
-/* Demande du directeur : "Appréciation globale" et "Absences & Conduite" écrits en GRAS,
-   sans couleur (noir d'encre). On met en gras aussi bien le texte saisi que la suggestion
-   automatique (placeholder), et on force sa couleur en noir d'encre au lieu du gris clair
-   par défaut du navigateur. */
+/* Demande du directeur : "Appréciation globale" et "Absences & Conduite" écrits sans couleur
+   (noir d'encre), sans gras. On force la couleur du texte saisi et de la suggestion
+   automatique (placeholder) en noir d'encre au lieu du gris clair par défaut du navigateur. */
 .sheet .cline textarea[data-conseil-field="appreciationGlobale"],
-.sheet .cline textarea[data-conseil-field="conduite"]{font-weight:700; color:var(--ink)}
+.sheet .cline textarea[data-conseil-field="conduite"]{color:var(--ink)}
 .sheet .cline textarea[data-conseil-field="appreciationGlobale"]::placeholder,
-.sheet .cline textarea[data-conseil-field="conduite"]::placeholder{font-weight:700; color:var(--ink); opacity:1}
+.sheet .cline textarea[data-conseil-field="conduite"]::placeholder{color:var(--ink); opacity:1}
 .sheet .seal{width:5.1429em; height:5.1429em; border-radius:50%; border:2px solid var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center; text-align:center; font-size:0.6429em; font-weight:700; text-transform:uppercase; letter-spacing:.02em; margin:0 auto 0.5714em; opacity:.6; transform:rotate(-8deg)}
 .bilan-annuel{display:flex; gap:0.8571em; flex-wrap:wrap; margin-top:1.1429em}
 .bilan-annuel .table-wrap{flex:1; min-width:180px}
@@ -876,7 +896,7 @@ function identifiantToEmail(identifiant){ return String(identifiant||'').trim().
 /* local-only UI preferences (per browser, never shared) */
 var LS_KEY = "notaschool_ui_prefs_v1";
 function loadUi(){
-  var d = { tab:"etablissement", trimestre:1, classeFiltre:"", notesMatiere:"", bulletinMode:"un", bulletinEleve:"", deleteArmed:"", appelMode:"suivi", appelJour1:"", appelJour2:"",
+  var d = { tab:"etablissement", trimestre:1, classeFiltre:"", notesMatiere:"", bulletinMode:"un", bulletinEleve:"", deleteArmed:"", appelMode:"suivi", appelMois:0, appelJour1:"", appelJour2:"",
     absDashEleve:"", absDashClasse:"", absDashDateDebut:"", absDashDateFin:"", absDashTrimestre:"", absDashJustifiee:"",
     appelMatDate:"", appelMatiereNom:"", appelMatHeureDebut:"", appelMatHeureFin:"", appelMatEditId:"",
     histRecherche:"", histClasse:"", histTrimestre:"", histMois:"", histSemaine:"", histDate:"", histJour:"", histMatiere:"", histStatut:"", archiveQuery:"", passageClasseSource:"", notifLastSeen:"", etablissementActif:"" };
@@ -1484,7 +1504,7 @@ function dureeHeuresEntre(hDebut, hFin){
 function evtId(date,classeId,matiere,hDebut,hFin){ return [date,classeId,String(matiere||'').trim().toLowerCase(),hDebut,hFin].join('_'); }
 function getAppelsEvtDeClasseDate(classeId, date){
   return Object.keys(cache.appelsEvt).map(function(k){return cache.appelsEvt[k];})
-    .filter(function(ev){ return ev && ev.classeId===classeId && ev.date===date; })
+    .filter(function(ev){ return ev && !ev.mensuel && ev.classeId===classeId && ev.date===date; })
     .sort(function(a,b){ return (a.heureDebut||'').localeCompare(b.heureDebut||''); });
 }
 function setAppelEvt(evt){
@@ -1551,6 +1571,64 @@ function calcHeuresEleve(eleveId, filtres){
   var justifiees=0, nonJustifiees=0;
   liste.forEach(function(r){ if(r.justifieeValidee) justifiees+=r.dureeHeures; else nonJustifiees+=r.dureeHeures; });
   return { justifiees:justifiees, nonJustifiees:nonJustifiees, total:justifiees+nonJustifiees, liste:liste };
+}
+
+/* ================= Appel mensuel (saisie des absences mois par mois) =================
+   Nouvelle saisie destinée au surveillant : pour un mois donné, il saisit le nombre
+   d'heures d'absence de chaque élève. Ces absences sont stockées comme des événements
+   d'appel (cache.appelsEvt) SYNTHÉTIQUES — un par élève, par mois, par type (justifiée /
+   non justifiée) — avec un identifiant DÉTERMINISTE. Conséquences voulues :
+   - elles sont comptées automatiquement par calcHeuresEleve (donc intégrées au suivi
+     trimestriel, au bilan annuel et aux bulletins) SANS modifier aucune formule existante ;
+   - l'identifiant déterministe par (classe, mois, élève, type) garantit qu'une nouvelle
+     saisie MET À JOUR la même donnée au lieu de créer un doublon ;
+   - l'ancien appel journalier / par matière n'est pas touché (ces événements mensuels sont
+     marqués mensuel:true et masqués de la vue "Appel par matière" d'une date précise).
+   Les 9 mois de l'année scolaire, dans l'ordre Septembre -> Mai. */
+var MOIS_SCOLAIRE_ORDRE = [9,10,11,12,1,2,3,4,5];
+function anneeDebutYear(){
+  var a = (cache.anneesScolaires||[]).find(function(x){return x.id===cache.anneeActive;});
+  if(a && a.dateDebut){ var y=parseInt(String(a.dateDebut).split('-')[0],10); if(y) return y; }
+  if(a && a.libelle){ var m=String(a.libelle).match(/(\d{4})/); if(m) return parseInt(m[1],10); }
+  var s = cache.school && cache.school.anneeScolaire; if(s){ var m2=String(s).match(/(\d{4})/); if(m2) return parseInt(m2[1],10); }
+  return new Date().getFullYear();
+}
+function moisScolaireAnnee(moisNum){ var N=anneeDebutYear(); return (moisNum>=9)?N:N+1; }
+function pad2mois(n){ return (n<10?'0':'')+n; }
+function dateMoisScolaire(moisNum){ return moisScolaireAnnee(moisNum)+'-'+pad2mois(moisNum)+'-15'; }
+function appelMensuelId(classeId, moisNum, eleveId, bucket){ return 'mensuel_'+classeId+'_'+pad2mois(moisNum)+'_'+eleveId+'_'+bucket; }
+function getAppelMensuel(classeId, moisNum, eleveId){
+  var nj = cache.appelsEvt[appelMensuelId(classeId,moisNum,eleveId,'nj')];
+  var j  = cache.appelsEvt[appelMensuelId(classeId,moisNum,eleveId,'j')];
+  return { nj: (nj&&nj.dureeHeures)||0, j: (j&&j.dureeHeures)||0 };
+}
+function setAppelMensuel(classeId, moisNum, eleveId, bucket, heures){
+  if(!writeGuardOkDonnees() || !canEditAppels()) return;
+  var id = appelMensuelId(classeId, moisNum, eleveId, bucket);
+  heures = Math.max(0, parseInt(heures,10)||0);
+  if(heures<=0){ if(cache.appelsEvt[id]){ delete cache.appelsEvt[id]; dbDelete('appelsEvt', id); } return; }
+  var justifiee = (bucket==='j');
+  var anc = cache.appelsEvt[id];
+  var evt = {
+    id:id, date:dateMoisScolaire(moisNum), classeId:classeId, matiere:'Appel mensuel',
+    heureDebut:'', heureFin:'', dureeHeures:heures, mensuel:true, mois:moisNum,
+    anneeScolaire:(cache.school&&cache.school.anneeScolaire)||'',
+    creeLe:(anc&&anc.creeLe)||new Date().toISOString(), modifieLe:new Date().toISOString(),
+    auteur:(viewerProfile&&(viewerProfile.full_name||viewerProfile.identifiant))||'—',
+    eleves:{}
+  };
+  evt.eleves[eleveId] = { statut:'absent', justifiee:justifiee, justificatifStatut: justifiee?'valide':'en_attente', motif:'', observation:'' };
+  cache.appelsEvt[id] = evt;
+  dbSet('appelsEvt', id, evt);
+}
+/* Heures déjà enregistrées ce mois via l'appel par matière (hors saisie mensuelle), pour
+   montrer au surveillant ce qui est déjà compté et éviter les doublons. */
+function heuresAutresSourcesMois(eleveId, moisNum){
+  var lbl = MOIS_FR[moisNum-1], total=0;
+  heuresEvtEleve(eleveId).forEach(function(r){
+    if(r.statut==='absent' && r.matiere!=='Appel mensuel' && r.mois===lbl) total += (r.dureeHeures||0);
+  });
+  return total;
 }
 
 function moyenne(valeurs){ if(!valeurs || valeurs.length===0) return null; var propres=valeurs.filter(function(v){return v!==null && v!=='' && typeof v==='number' && !isNaN(v);}); if(!propres.length)return null; var sum=propres.reduce(function(a,b){return a+b;},0); return sum/propres.length; }
@@ -3125,6 +3203,39 @@ function imprimerListeNotes(classeId, matiereId){
 }
 
 /* ================= view: liste d'appel ================= */
+/* Vue "Appel mensuel" : saisie des heures d'absence par élève pour le mois sélectionné. */
+function renderAppelMensuel(classeId, eleves){
+  var dis=(writeGuardOkDonnees() && canEditAppels())?'':' disabled';
+  var moisSel = (ui.appelMois && MOIS_SCOLAIRE_ORDRE.indexOf(ui.appelMois)>=0) ? ui.appelMois : MOIS_SCOLAIRE_ORDRE[0];
+  var tri = trimestreFromDate(dateMoisScolaire(moisSel));
+  var chips = MOIS_SCOLAIRE_ORDRE.map(function(m){
+    return '<button type="button" class="mois-chip'+(m===moisSel?' actif':'')+'" data-appel-mois="'+m+'">'+esc(MOIS_FR[m-1])+'</button>';
+  }).join('');
+  var totalMois = 0;
+  var rows = eleves.map(function(e, i){
+    var v = getAppelMensuel(classeId, moisSel, e.id);
+    var autres = heuresAutresSourcesMois(e.id, moisSel);
+    totalMois += (v.nj + v.j);
+    return '<tr>'
+      + '<td class="num">'+(i+1)+'</td>'
+      + '<td class="nom">'+esc((e.nom||'').toUpperCase())+' '+esc((e.prenom||'').toUpperCase())+'</td>'
+      + '<td><input type="number" min="0" step="1" inputmode="numeric" class="am-input" value="'+(v.nj||'')+'" placeholder="0" data-appel-mensuel-classe="'+classeId+'" data-appel-mensuel-mois="'+moisSel+'" data-appel-mensuel-eleve="'+e.id+'" data-appel-mensuel-bucket="nj"'+dis+'></td>'
+      + '<td><input type="number" min="0" step="1" inputmode="numeric" class="am-input" value="'+(v.j||'')+'" placeholder="0" data-appel-mensuel-classe="'+classeId+'" data-appel-mensuel-mois="'+moisSel+'" data-appel-mensuel-eleve="'+e.id+'" data-appel-mensuel-bucket="j"'+dis+'></td>'
+      + '<td class="num am-tot">'+((v.nj+v.j)||0)+' h</td>'
+      + '<td class="num am-autres">'+(autres>0? autres+' h':'—')+'</td>'
+    + '</tr>';
+  }).join('');
+  return '<div class="panel">'
+    + '<div class="am-head"><div class="am-title">Appel mensuel — '+esc(MOIS_FR[moisSel-1])+' <span class="am-tri">· Trimestre '+tri+'</span></div>'
+    + '<div class="am-sub">Saisissez le nombre d’heures d’absence de chaque élève pour le mois. L’enregistrement est automatique ; les absences sont comptées dans le trimestre, le bilan annuel et les bulletins.</div></div>'
+    + '<div class="mois-chips">'+chips+'</div>'
+    + '<div class="am-wrap"><table class="am-table">'
+      + '<thead><tr><th>N°</th><th class="nom">Nom et prénom</th><th>Absences non justifiées (h)</th><th>dont justifiées (h)</th><th>Total mois</th><th title="Heures déjà enregistrées ce mois via l’appel par matière — pour éviter les doublons">Déjà saisi (par matière)</th></tr></thead>'
+      + '<tbody>'+rows+'</tbody>'
+      + '<tfoot><tr><td colspan="4" class="am-foot-lbl">Total des absences du mois (classe)</td><td class="num">'+totalMois+' h</td><td></td></tr></tfoot>'
+    + '</table></div></div>';
+}
+
 function viewAppels(){
   var dis=(writeGuardOkDonnees() && canEditAppels())?'':' disabled';
   var classes=clasesTriees(), classeId=ui.classeFiltre||(classes[0]&&classes[0].id)||'';
@@ -3135,10 +3246,15 @@ function viewAppels(){
   var head = '<div class="view-head"><div><h1>Liste d’appel</h1><p>Appel quotidien par classe : suivi numérique au jour le jour, registre imprimable, ou tableau de bord des absences.</p></div></div>'
     + '<div class="panel"><div class="field-grid">'
       + '<div class="field"><label>Classe</label><select id="appelClasse">'+opts+'</select></div>'
-      + '<div class="field"><label>Affichage</label><select id="appelMode"><option value="suivi"'+(mode==='suivi'?' selected':'')+'>Suivi quotidien (numérique)</option><option value="parmatiere"'+(mode==='parmatiere'?' selected':'')+'>Appel par matière (nouveau)</option><option value="registre"'+(mode==='registre'?' selected':'')+'>Registre imprimable</option><option value="tableaubord"'+(mode==='tableaubord'?' selected':'')+'>Tableau de bord des absences</option></select></div>'
+      + '<div class="field"><label>Affichage</label><select id="appelMode"><option value="suivi"'+(mode==='suivi'?' selected':'')+'>Suivi quotidien (numérique)</option><option value="parmatiere"'+(mode==='parmatiere'?' selected':'')+'>Appel par matière (nouveau)</option><option value="mensuel"'+(mode==='mensuel'?' selected':'')+'>Appel mensuel</option><option value="registre"'+(mode==='registre'?' selected':'')+'>Registre imprimable</option><option value="tableaubord"'+(mode==='tableaubord'?' selected':'')+'>Tableau de bord des absences</option></select></div>'
     + '</div></div>';
 
   if(mode==='tableaubord') return head + renderTableauBordAbsences();
+  if(mode==='mensuel'){
+    if(classes.length===0) return head + '<div class="panel"><div class="empty">Créez d\'abord une classe.</div></div>';
+    if(eleves.length===0) return head + '<div class="panel"><div class="empty">Aucun élève dans cette classe.</div></div>';
+    return head + renderAppelMensuel(classeId, eleves);
+  }
   if(mode==='parmatiere'){
     if(classes.length===0) return head + '<div class="panel"><div class="empty">Créez d\'abord une classe.</div></div>';
     if(eleves.length===0) return head + '<div class="panel"><div class="empty">Aucun élève dans cette classe.</div></div>';
@@ -4227,9 +4343,10 @@ function ajusterBulletinsPourImpression(){
 }
 
 document.addEventListener('click', function(e){
-  var t = e.target.closest('[data-action], [data-tab], [data-term]');
+  var t = e.target.closest('[data-action], [data-tab], [data-term], [data-appel-mois]');
   if(!t) return;
 
+  if(t.dataset.appelMois){ ui.appelMois = parseInt(t.dataset.appelMois,10); saveUi(); render(); return; }
   if(t.dataset.tab){ ui.tab = t.dataset.tab; saveUi(); render(); if(t.dataset.tab==='utilisateurs') loadProfiles(); return; }
   if(t.dataset.term){ ui.trimestre = parseInt(t.dataset.term,10); saveUi(); render(); return; }
   if(t.dataset.action==='goto-appel-registre'){
@@ -4597,7 +4714,14 @@ document.addEventListener('change', function(e){
   if(!writeGuardOk() && (t.dataset.annee || t.id==='logoInput' || t.dataset.path)) return;
   if(!writeGuardOkDonnees() && (t.dataset.classe || t.dataset.eleve || t.dataset.matiere || t.dataset.noteEleve || t.dataset.appelJour || t.dataset.conseilEleve || t.dataset.sheetDate || t.dataset.passageStatut || t.dataset.passageCible || t.hasAttribute('data-eleve-photo')
     || t.dataset.appelStatut || t.dataset.appelPeriode || t.dataset.appelJustifiee || t.dataset.appelMotif || t.dataset.appelObservation || t.dataset.appelPiece || t.dataset.appelJustifStatut
-    || t.dataset.parmatStatut || t.dataset.parmatJustifiee || t.dataset.parmatMotif || t.dataset.parmatObservation || t.dataset.parmatPiece || t.dataset.histEvtJustifStatut)) return;
+    || t.dataset.parmatStatut || t.dataset.parmatJustifiee || t.dataset.parmatMotif || t.dataset.parmatObservation || t.dataset.parmatPiece || t.dataset.histEvtJustifStatut
+    || t.dataset.appelMensuelEleve)) return;
+
+  if(t.dataset.appelMensuelEleve){
+    setAppelMensuel(t.dataset.appelMensuelClasse, parseInt(t.dataset.appelMensuelMois,10), t.dataset.appelMensuelEleve, t.dataset.appelMensuelBucket, t.value);
+    render();
+    return;
+  }
 
   if(t.id === 'importJsonInput' && t.files && t.files[0]){
     var reader = new FileReader();
