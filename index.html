@@ -544,6 +544,7 @@ tr.row-absent{background:var(--warn-soft)}
 .conseil-table td.moy{font-variant-numeric:tabular-nums}
 .conseil-table td.moygen{font-weight:700; background:var(--gold-soft)}
 .conseil-table tbody tr:nth-child(even){background:var(--surface-2)}
+.conseil-table tfoot tr.conseil-moyrow td{background:var(--surface-2); font-weight:700}
 .sheet-conseil{display:grid; grid-template-columns:1.4fr 1fr; gap:0; margin-top:1.1429em; border:1px solid var(--line); border-radius:4px; overflow:hidden; font-size:0.8929em}
 .sheet-conseil > div{padding:0.8571em; display:flex; flex-direction:column}
 .sheet-conseil .left{border-right:1px solid var(--line)}
@@ -3937,7 +3938,10 @@ function buildConseilRows(classeId, tri){
       abs: abs
     };
   });
-  return { eleves:eleves, mats:mats, rows:rows, gen:gen, moyenneClasse:gen.moyenneClasse };
+  /* Moyenne de la classe par matière : moyenne des moyennes des élèves ayant une note
+     (les élèves sans note « — » ne comptent pas). Déjà calculée par statsMatiere. */
+  var matClassAvgs = mats.map(function(m){ return matStats[m.id].moyenneClasse; });
+  return { eleves:eleves, mats:mats, rows:rows, gen:gen, moyenneClasse:gen.moyenneClasse, matClassAvgs:matClassAvgs };
 }
 /* Largeurs de colonnes : colonnes fixes en %, les colonnes de matières se partagent le reste. */
 function conseilColWidths(nMat){
@@ -3976,7 +3980,19 @@ function conseilTableHtml(data){
       + '<td class="abs">'+r.abs+'</td>'
     + '</tr>';
   }).join('') + '</tbody>';
-  return '<table class="conseil-table"><colgroup>'+cols+'</colgroup>'+thead+tbody+'</table>';
+  /* Ligne « MOYENNE DE LA CLASSE » tout en bas : moyenne de chaque colonne de matière et
+     de la Moy. Gén. (arrondies à 2 décimales via fmt). Colonnes N°, Sexe, Date, Statut,
+     Rang et Absences laissées vides. Se recalcule automatiquement avec les notes. */
+  var avgTds = (data.matClassAvgs||[]).map(function(a){ return '<td class="moy">'+(a==null?'—':fmt(a))+'</td>'; }).join('');
+  var tfoot = '<tfoot><tr class="conseil-moyrow">'
+    + '<td></td>'
+    + '<td class="col-nom">MOYENNE DE LA CLASSE</td>'
+    + '<td></td><td></td><td></td>'
+    + avgTds
+    + '<td class="moy">'+(data.moyenneClasse==null?'—':fmt(data.moyenneClasse))+'</td>'
+    + '<td></td><td></td>'
+    + '</tr></tfoot>';
+  return '<table class="conseil-table"><colgroup>'+cols+'</colgroup>'+thead+tbody+tfoot+'</table>';
 }
 function viewConseilsClasse(){
   var classes = clasesTriees();
@@ -4054,6 +4070,7 @@ function imprimerConseilClasse(classeId){
     + '.conseil-table td.moy{font-variant-numeric:tabular-nums}'
     + '.conseil-table td.moygen{font-weight:700; background:#f1e6c8}'
     + '.conseil-table td.num, .conseil-table td.statut, .conseil-table td.rang{font-variant-numeric:tabular-nums}'
+    + '.conseil-table tfoot tr.conseil-moyrow td{background:#e9e9e9; font-weight:700}'
     + '.conseil-table thead{display:table-header-group}'
     + '.conseil-table tr{page-break-inside:avoid}'
     + '</style></head><body>'
