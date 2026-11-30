@@ -337,6 +337,10 @@ tr.row-absent{background:var(--warn-soft)}
 }
 @keyframes gate-in{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){ #gate .gate-card{animation:none} }
+#gate .gate-status{display:flex; align-items:center; justify-content:center; gap:9px; margin-top:14px; font-size:12.5px; color:var(--ns-blue); font-weight:600}
+#gate .gate-status-spin{width:15px; height:15px; border:2px solid rgba(37,99,235,.25); border-top-color:var(--ns-blue); border-radius:50%; animation:gate-status-rot .7s linear infinite; flex:0 0 auto}
+@keyframes gate-status-rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ #gate .gate-status-spin{animation:none} }
 #gate .gate-card-logo{
   width:82px; height:82px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center; padding:14px;
   background:linear-gradient(145deg, var(--ns-ice), #fff); box-shadow:0 0 0 1px rgba(26,86,196,.1), 0 10px 22px -10px rgba(26,86,196,.35);
@@ -828,6 +832,7 @@ tr.row-absent{background:var(--warn-soft)}
             <div class="gate-forgot"><button type="button" class="gate-forgot-link" id="gateForgotBtn">Mot de passe oublié ?</button></div>
           </div>
           <button class="gate-submit" id="loginButton" type="submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Se connecter</button>
+          <div class="gate-status" id="gateStatus" hidden><span class="gate-status-spin"></span><span id="gateStatusText">Connexion en cours…</span></div>
         </form>
         <p class="gate-sub">Une plateforme unifiée pour toute la communauté éducative</p>
         <div class="gate-roles">
@@ -1319,15 +1324,25 @@ async function boot(){
     viewer=sessionResult.data.session.user;
     try{ await loadViewerProfile(); await loadSchoolData(); subscribeSchoolData(); }catch(e){ showGateError(e.message||String(e)); }
   }
+  /* Indicateur de progression de connexion : montre clairement les deux étapes (vérification du
+     compte, puis téléchargement des données) pour que l'attente ne paraisse pas un blocage.
+     N'change RIEN à l'authentification ni à la synchronisation : purement visuel. */
+  function setGateStatus(msg){
+    var s=document.getElementById('gateStatus'), st=document.getElementById('gateStatusText');
+    if(s){ if(msg){ s.hidden=false; if(st) st.textContent=msg; } else { s.hidden=true; } }
+  }
+  function resetLoginBtn(btn){ btn.disabled=false; btn.textContent='Se connecter'; setGateStatus(''); }
   form.addEventListener('submit',async function(e){
     e.preventDefault(); var btn=document.getElementById('loginButton'); btn.disabled=true; btn.textContent='Connexion…';
+    setGateStatus('Vérification du compte…');
     var identifiant=document.getElementById('loginIdentifiant').value.trim(), password=document.getElementById('loginPassword').value;
-    if(!identifiant){ showGateError('Entrez votre identifiant.'); btn.disabled=false; btn.textContent='Se connecter'; return; }
+    if(!identifiant){ showGateError('Entrez votre identifiant.'); resetLoginBtn(btn); return; }
     var email=identifiantToEmail(identifiant);
     var auth=await supabase.auth.signInWithPassword({email:email,password:password});
-    if(auth.error){ showGateError('Identifiant ou mot de passe incorrect.'); btn.disabled=false; btn.textContent='Se connecter'; return; }
+    if(auth.error){ showGateError('Identifiant ou mot de passe incorrect.'); resetLoginBtn(btn); return; }
     viewer=auth.data.user;
-    try{ await loadViewerProfile(); await loadSchoolData(); subscribeSchoolData(); }catch(err){ showGateError(err.message||String(err)); btn.disabled=false; btn.textContent='Se connecter'; }
+    btn.textContent='Chargement…'; setGateStatus('Chargement des données de l’école…');
+    try{ await loadViewerProfile(); await loadSchoolData(); subscribeSchoolData(); }catch(err){ showGateError(err.message||String(err)); resetLoginBtn(btn); }
   });
 }
 function onCacheChange(){ flashSync('ok','Synchronisé'); render(); }
