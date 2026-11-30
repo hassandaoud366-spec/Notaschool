@@ -4230,10 +4230,7 @@ function svgBarChart(items, opts){
   for(i=0;i<=ticks;i++){
     var gy = padT + innerH - (innerH*i/ticks);
     var val = max*i/ticks;
-    /* Traits de grille bien visibles : lignes horizontales en gris moyen (var(--ink-soft)),
-       la ligne de base (i=0) plus épaisse et pleine. */
-    var base = (i===0);
-    grid += '<line x1="'+padL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+gy.toFixed(1)+'" stroke="var(--ink-soft)" stroke-width="'+(base?1.4:1)+'" stroke-opacity="'+(base?0.75:0.4)+'" stroke-dasharray="'+(base?'0':'4 3')+'"/>';
+    grid += '<line x1="'+padL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+gy.toFixed(1)+'" stroke="var(--line)" stroke-width="1" stroke-dasharray="'+(i===0?'0':'2 4')+'"/>';
     grid += '<text x="'+(padL-6)+'" y="'+(gy+3).toFixed(1)+'" text-anchor="end" font-size="8.5" fill="var(--ink-soft)">'+(opts.pct?Math.round(val)+'%':(Math.round(val*10)/10))+'</text>';
   }
   var r = Math.min(5, bw/2);
