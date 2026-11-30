@@ -1452,7 +1452,7 @@ async function boot(){
   if(sessionResult.error){ showGateError(sessionResult.error.message); return; }
   if(sessionResult.data.session){
     viewer=sessionResult.data.session.user;
-    try{ await loadViewerProfile(); revealShellLoading(); await loadSchoolData(); subscribeSchoolData(); }catch(e){ revertToGate(e.message||String(e)); }
+    try{ await loadViewerProfile(); await loadSchoolData(); subscribeSchoolData(); }catch(e){ revertToGate(e.message||String(e)); }
   }
   /* Indicateur de progression de connexion : montre clairement les deux étapes (vérification du
      compte, puis téléchargement des données) pour que l'attente ne paraisse pas un blocage.
@@ -1472,7 +1472,7 @@ async function boot(){
     if(auth.error){ showGateError('Identifiant ou mot de passe incorrect.'); resetLoginBtn(btn); return; }
     viewer=auth.data.user;
     btn.textContent='Chargement…'; setGateStatus('Chargement des données de l’école…');
-    try{ await loadViewerProfile(); revealShellLoading(); await loadSchoolData(); subscribeSchoolData(); }catch(err){ revertToGate(err.message||String(err)); resetLoginBtn(btn); }
+    try{ await loadViewerProfile(); await loadSchoolData(); subscribeSchoolData(); }catch(err){ revertToGate(err.message||String(err)); resetLoginBtn(btn); }
   });
 }
 function onCacheChange(){ flashSync('ok','Synchronisé'); render(); }
