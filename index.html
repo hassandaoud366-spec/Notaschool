@@ -1152,6 +1152,13 @@ function ensureAnneeScolaire(){
    classe, un élève, une matière ou une note). Sert à refuser d'enregistrer une base vide par-dessus
    des données existantes (voir persistPayload). */
 var confirmedDataLoaded = false;
+/* loadedEtabKey = la ligne (school_key) réellement chargée dans le cache ; etabLoading = true
+   pendant un (re)chargement d'établissement. Servent à EMPÊCHER d'écrire le cache d'un
+   établissement dans la ligne d'un AUTRE établissement (cause du mélange Bouya/Dorra) :
+   persistPayload refuse toute écriture tant qu'un chargement est en cours, ou si le cache ne
+   correspond pas à l'établissement actif. */
+var loadedEtabKey = null;
+var etabLoading = false;
 function payloadEstVide(p){
   p = p || {};
   var nClasses = Array.isArray(p.classes) ? p.classes.length : 0;
@@ -1171,8 +1178,12 @@ function applyPayload(p){
   ensureAnneeScolaire();
   markAllLoaded();
   if(!payloadEstVide(p)) confirmedDataLoaded = true;
+  loadedEtabKey = etablissementActif;
 }
 async function loadSchoolData(){
+  etabLoading = true;
+  loadedEtabKey = null;
+  try{
 
   var result = await supabase
     .from('notaschool_data')
@@ -1221,6 +1232,9 @@ async function loadSchoolData(){
   }
 
   revealShell();
+  } finally {
+    etabLoading = false;
+  }
 }
 
 
@@ -1242,6 +1256,7 @@ function subscribeSchoolData(){
       },
       function(msg){
 
+        if(etabLoading) return;
         if(msg.new && msg.new.payload){
 
           applyPayload(msg.new.payload);
@@ -1531,6 +1546,17 @@ function persistPayload(){
      l'échec réel de CETTE écriture, pour que les .then(...) qui affichent un toast de succès ne
      se déclenchent jamais après un échec. */
   if(!supabase || !viewer) return Promise.reject(new Error('Utilisateur non connecté'));
+  /* GARDE-FOU ANTI-MÉLANGE (Bouya/Dorra) : ne jamais écrire pendant le chargement d'un
+     établissement, ni écrire le cache d'un établissement dans la ligne d'un AUTRE établissement. */
+  if(etabLoading){
+    flashSync('off','Enregistrement différé (chargement…)');
+    return Promise.reject(new Error('Chargement en cours : écriture bloquée (protection)'));
+  }
+  if(loadedEtabKey !== null && loadedEtabKey !== etablissementActif){
+    flashSync('off','Enregistrement bloqué (sécurité)');
+    showToast('error', 'Enregistrement bloqué : les données chargées ne correspondent pas à l’établissement actif. Pour éviter tout mélange entre établissements, rien n’a été écrit. Rechargez la page.');
+    return Promise.reject(new Error('Écriture inter-établissements bloquée (protection)'));
+  }
   var payload=payloadFromCache();
   /* GARDE-FOU ANTI-PERTE : on refuse d'enregistrer une base totalement vide (0 classe, 0 élève,
      0 matière, 0 note) si on avait chargé des données non vides dans cette session — pour ne JAMAIS
@@ -4945,6 +4971,8 @@ document.addEventListener('click', function(e){
     if(!isAdmin()) return;
     var idBasculer = t.dataset.etab;
     if(!idBasculer || idBasculer===etablissementActif) return;
+    etabLoading = true;          // bloque toute écriture pendant la bascule
+    loadedEtabKey = null;        // le cache ne correspond plus à l'établissement actif
     etablissementActif = idBasculer;
     ui.etablissementActif = idBasculer; ui.tab = 'etablissement'; saveUi();
     (async function(){
