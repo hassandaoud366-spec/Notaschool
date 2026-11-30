@@ -4159,31 +4159,6 @@ function conseilTableHtml(data){
    ============================================================================ */
 var STAT_COLS = ['#6a3ff0','#4f8cff','#22b8d6','#2e9e6b','#d97a2b','#e0476b','#8b5cf6','#0ea5e9','#14b8a6','#f59e0b','#ec4899','#64748b'];
 
-/* Abréviation courte des noms de matières pour les étiquettes des diagrammes (évite les « … »).
-   Table pour les matières usuelles ; sinon repli automatique (premier mot tronqué). Le tableau
-   détaillé, lui, garde toujours le nom complet. */
-var ABREV_MATIERE = {
-  'FRANÇAIS':'FRANÇ','FRANCAIS':'FRANÇ',
-  'MATHÉMATIQUES':'MATHS','MATHEMATIQUES':'MATHS','MATHÉMATIQUE':'MATHS','MATHS':'MATHS',
-  'ARABE':'ARABE','ANGLAIS':'ANGL',
-  'HISTOIRE-GÉOGRAPHIE':'HIST-GÉO','HISTOIRE-GEOGRAPHIE':'HIST-GÉO','HISTOIRE-GÉO':'HIST-GÉO','HISTOIRE GÉOGRAPHIE':'HIST-GÉO',
-  'SCIENCES PHYSIQUES':'SC.PHY','PHYSIQUE-CHIMIE':'PH-CHI','PHYSIQUE CHIMIE':'PH-CHI','PHYSIQUE':'PHYS',
-  'SVT':'SVT','SCIENCES DE LA VIE ET DE LA TERRE':'SVT',
-  'INFORMATIQUE':'INFO','EPS':'EPS','EMCI':'EMCI','ART':'ART','ARTS PLASTIQUES':'ARTS',
-  'ÉDUCATION ISLAMIQUE':'ÉD.ISL','EDUCATION ISLAMIQUE':'ÉD.ISL',
-  'TECHNOLOGIE':'TECHNO','PHILOSOPHIE':'PHILO','ÉCONOMIE':'ÉCO','ECONOMIE':'ÉCO','MUSIQUE':'MUSIQ',
-  'VIE SCOLAIRE':'VIE SC.',
-  'DÉCOUVERTE DES MÉTIERS':'MÉTIERS','DECOUVERTE DES METIERS':'MÉTIERS','DÉCOUVERTE MÉTIERS':'MÉTIERS'
-};
-function abrevMatiere(nom){
-  if(!nom) return '';
-  var up = nom.trim().toUpperCase();
-  if(ABREV_MATIERE[up]) return ABREV_MATIERE[up];
-  var words = nom.trim().split(/[\s\-\/]+/).filter(Boolean);
-  if(words.length<=1) return (words[0]||nom).slice(0,6).toUpperCase();
-  return words[0].slice(0,5).toUpperCase();
-}
-
 /* Statistiques d'une classe pour un trimestre donné (toutes issues des vraies notes). */
 function statsClasse(classeId, tri){
   var eleves = elevesDe(classeId);
@@ -4319,7 +4294,7 @@ function viewStatistiques(){
     + '<p class="hint">Sur <b>'+S.nbValides+'</b> élève(s) évalué(s), <b>'+S.avecMoy+'</b> ont la moyenne et <b>'+S.sansMoy+'</b> ne l’ont pas.</p></div></div></div>';
 
   /* 3) Moyennes par matière (barres) + tableau détaillé */
-  var matBars = S.parMat.map(function(m, i){ return {label:abrevMatiere(m.nom), value:m.moyClasse, color:STAT_COLS[i%STAT_COLS.length]}; });
+  var matBars = S.parMat.map(function(m, i){ return {label:m.nom, value:m.moyClasse, color:STAT_COLS[i%STAT_COLS.length]}; });
   var chartMoy = '<div class="panel"><h2>Moyenne de la classe par matière</h2><div class="stat-chart">'+svgBarChart(matBars, {maxFixed:20, ticks:4})+'</div></div>';
 
   var rows = S.parMat.map(function(m){
@@ -4336,7 +4311,7 @@ function viewStatistiques(){
     + '<tbody>'+rows+'</tbody></table></div></div>';
 
   /* 4) Taux de réussite par matière (barres %) */
-  var reussiteBars = S.parMat.map(function(m,i){ return {label:abrevMatiere(m.nom), value:m.pctReussite, color:(m.pctReussite!=null&&m.pctReussite>=50)?'#2e9e6b':'#e0476b'}; });
+  var reussiteBars = S.parMat.map(function(m,i){ return {label:m.nom, value:m.pctReussite, color:(m.pctReussite!=null&&m.pctReussite>=50)?'#2e9e6b':'#e0476b'}; });
   var chartReussite = '<div class="panel"><h2>Taux de réussite par matière (≥ 10/20)</h2><div class="stat-chart">'+svgBarChart(reussiteBars, {pct:true, ticks:4})+'</div></div>';
 
   /* 5) Évolution T1 → T2 → T3 (moyenne générale + taux de réussite de la classe) */
@@ -4377,42 +4352,22 @@ function imprimerStats(classeId){
   var win = window.open('', '_blank');
   if(!win){ alert('Autorisez les fenêtres pop-up pour exporter les statistiques.'); return; }
   var school = cache.school||{};
-  var classes = clasesTriees();
-  var matBars = S.parMat.map(function(m,i){ return {label:abrevMatiere(m.nom), value:m.moyClasse, color:STAT_COLS[i%STAT_COLS.length]}; });
-  var reussiteBars = S.parMat.map(function(m,i){ return {label:abrevMatiere(m.nom), value:m.pctReussite, color:(m.pctReussite!=null&&m.pctReussite>=50)?'#2e9e6b':'#e0476b'}; });
+  var matBars = S.parMat.map(function(m,i){ return {label:m.nom, value:m.moyClasse, color:STAT_COLS[i%STAT_COLS.length]}; });
   var donutParts = [ {label:'Ont la moyenne', value:S.avecMoy, color:'#2e9e6b'}, {label:'N’ont pas la moyenne', value:S.sansMoy, color:'#e0476b'} ];
   var rows = S.parMat.map(function(m){
     return '<tr><td class="l">'+esc(m.nom)+'</td><td>'+(m.moyClasse==null?'—':fmt(m.moyClasse))+'</td><td>'+(m.meilleure==null?'—':fmt(m.meilleure))+'</td><td>'+(m.plusFaible==null?'—':fmt(m.plusFaible))+'</td><td>'+(m.pctReussite==null?'—':m.pctReussite+'%')+'</td><td>'+m.nbEval+'</td></tr>';
   }).join('');
-  /* Évolution T1/T2/T3 (mêmes calculs réels que l'écran) */
-  var evoMoy=[], evoPct=[];
-  [1,2,3].forEach(function(t){ var st=statsClasse(classeId,t); evoMoy.push({label:'Trim. '+t, value:st.moyenneClasse, color:STAT_COLS[t-1]}); evoPct.push({label:'Trim. '+t, value:st.pctReussite, color:STAT_COLS[t-1]}); });
-  /* Comparaison des classes du même niveau */
-  var niveau = classe && classe.niveau;
-  var groupe = classes.filter(function(c){ return niveau ? c.niveau===niveau : true; });
-  var compHtml = '';
-  if(groupe.length>1){
-    var compBars = groupe.map(function(c,i){ var st=statsClasse(c.id, tri); return {label:c.nom, value:st.moyenneClasse, color:STAT_COLS[i%STAT_COLS.length], _c:c, _st:st}; });
-    var compRows = compBars.slice().sort(function(a,b){ return (b.value||-1)-(a.value||-1); }).map(function(b){
-      return '<tr><td class="l">'+esc(b._c.nom)+'</td><td>'+(b.value==null?'—':fmt(b.value))+'</td><td>'+(b._st.pctReussite==null?'—':b._st.pctReussite+'%')+'</td><td>'+b._st.nbValides+'</td></tr>';
-    }).join('');
-    compHtml = '<h2 class="brk">Comparaison des classes'+(niveau?' — niveau '+esc(niveau):'')+' · Trimestre '+tri+'</h2>'
-      + svgBarChart(compBars.map(function(b){return {label:b.label,value:b.value,color:b.color};}), {maxFixed:20, ticks:4, width:700})
-      + '<table><thead><tr><th>Classe</th><th>Moyenne générale</th><th>% réussite</th><th>Élèves évalués</th></tr></thead><tbody>'+compRows+'</tbody></table>';
-  }
   var html = '<!doctype html><html><head><meta charset="utf-8"><title>Statistiques '+esc(classe.nom)+' — Trimestre '+tri+'</title><style>'
-    + '*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;color:#1e2552;padding:12mm}'
+    + '*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;color:#1e2552;padding:14mm}'
     + 'h1{font-size:18px;margin-bottom:2px}.sub{color:#666;font-size:12px;margin-bottom:14px}'
-    + '.cards{display:flex;gap:10px;margin-bottom:12px}.card{flex:1;border:1px solid #d7ddee;border-radius:10px;padding:11px}'
-    + '.card .n{font-size:21px;font-weight:800}.card .l{font-size:10px;color:#666;margin-top:3px}'
-    + '.row2{display:flex;gap:18px;align-items:center;margin-bottom:10px}'
+    + '.cards{display:flex;gap:10px;margin-bottom:16px}.card{flex:1;border:1px solid #d7ddee;border-radius:10px;padding:12px}'
+    + '.card .n{font-size:22px;font-weight:800}.card .l{font-size:10.5px;color:#666;margin-top:3px}'
+    + '.row2{display:flex;gap:18px;align-items:center;margin-bottom:16px}'
     + 'table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}th,td{border:1px solid #000;padding:5px 7px;text-align:center}th{background:#ececec}td.l{text-align:left;font-weight:600}'
     + 'h2{font-size:13px;margin:14px 0 6px;color:#3a2f9e}@media print{body{padding:0}}'
-    + '.two{display:flex;gap:16px}.two>div{flex:1}.two .st{font-size:11px;font-weight:700;color:#3a2f9e;margin-bottom:3px}'
     + '.leg{font-size:11px}.leg span{display:inline-flex;align-items:center;gap:5px;margin-right:12px}.dot{width:10px;height:10px;border-radius:3px;display:inline-block}'
-    + '.brk{break-before:page;page-break-before:always}'
     + '</style></head><body>'
-    + '<h1>'+esc(school.nom||'Établissement')+' — Statistiques &amp; performances</h1>'
+    + '<h1>'+esc(school.nom||'Établissement')+' — Statistiques</h1>'
     + '<div class="sub">Classe <b>'+esc(classe.nom)+'</b> · Trimestre '+tri+' · Année '+esc(school.anneeScolaire||'')+'</div>'
     + '<div class="cards"><div class="card"><div class="n">'+(S.moyenneClasse==null?'—':fmt(S.moyenneClasse))+'</div><div class="l">Moyenne générale classe</div></div>'
     + '<div class="card"><div class="n">'+(S.pctReussite==null?'—':S.pctReussite+'%')+'</div><div class="l">Élèves ayant la moyenne</div></div>'
@@ -4421,12 +4376,7 @@ function imprimerStats(classeId){
     + '<h2>Répartition des élèves</h2><div class="row2">'+svgDonut(donutParts,'≥ 10/20')
     + '<div class="leg"><span><span class="dot" style="background:#2e9e6b"></span>Ont la moyenne : <b>'+S.avecMoy+'</b></span><span><span class="dot" style="background:#e0476b"></span>N’ont pas : <b>'+S.sansMoy+'</b></span></div></div>'
     + '<h2>Moyenne de la classe par matière</h2>'+svgBarChart(matBars, {maxFixed:20, ticks:4, width:700})
-    + '<h2>Taux de réussite par matière (≥ 10/20)</h2>'+svgBarChart(reussiteBars, {pct:true, ticks:4, width:700})
     + '<h2>Détail par matière</h2><table><thead><tr><th>Matière</th><th>Moy. classe</th><th>Meilleure</th><th>Plus faible</th><th>% réussite</th><th>Nb évalués</th></tr></thead><tbody>'+rows+'</tbody></table>'
-    + '<h2 class="brk">Évolution sur l’année — '+esc(classe.nom)+'</h2>'
-    + '<div class="two"><div><div class="st">Moyenne générale de la classe</div>'+svgBarChart(evoMoy, {maxFixed:20, ticks:4, width:330})+'</div>'
-    + '<div><div class="st">Taux de réussite (≥ 10)</div>'+svgBarChart(evoPct, {pct:true, ticks:4, width:330})+'</div></div>'
-    + compHtml
     + '<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script>'
     + '</body></html>';
   win.document.write(html); win.document.close();
