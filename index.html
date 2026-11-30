@@ -4173,7 +4173,7 @@ var ABREV_MATIERE = {
   'ÉDUCATION ISLAMIQUE':'ÉD.ISL','EDUCATION ISLAMIQUE':'ÉD.ISL',
   'TECHNOLOGIE':'TECHNO','PHILOSOPHIE':'PHILO','ÉCONOMIE':'ÉCO','ECONOMIE':'ÉCO','MUSIQUE':'MUSIQ',
   'VIE SCOLAIRE':'VIE SC.',
-  'DÉCOUVERTE DES MÉTIERS':'DM','DECOUVERTE DES METIERS':'DM','DÉCOUVERTE MÉTIERS':'DM','DÉCOUVERTE DU MÉTIER':'DM'
+  'DÉCOUVERTE DES MÉTIERS':'MÉTIERS','DECOUVERTE DES METIERS':'MÉTIERS','DÉCOUVERTE MÉTIERS':'MÉTIERS'
 };
 function abrevMatiere(nom){
   if(!nom) return '';
@@ -4259,17 +4259,9 @@ function svgDonut(parts, centerLabel){
     return '<svg viewBox="0 0 156 156" width="140" height="140"><circle cx="78" cy="78" r="57" fill="none" stroke="var(--line)" stroke-width="14"/><text x="78" y="82" text-anchor="middle" font-size="11" fill="var(--ink-soft)">Aucune note</text></svg>';
   }
   var ang=-Math.PI/2, segs='';
-  var midR=(R+r)/2, ringW=R-r;
   parts.forEach(function(p){
     if(!p.value) return;
-    var frac=p.value/total;
-    if(frac>=0.9999){
-      /* Segment à 100 % : un arc dont le début = la fin ne dessine rien, on trace donc
-         un anneau complet (cercle épais). */
-      segs += '<circle cx="'+cx+'" cy="'+cy+'" r="'+midR+'" fill="none" stroke="'+p.color+'" stroke-width="'+ringW+'"/>';
-      return;
-    }
-    var a2=ang+frac*2*Math.PI, large=frac>0.5?1:0;
+    var frac=p.value/total, a2=ang+frac*2*Math.PI, large=frac>0.5?1:0;
     var x1=(cx+R*Math.cos(ang)).toFixed(2), y1=(cy+R*Math.sin(ang)).toFixed(2);
     var x2=(cx+R*Math.cos(a2)).toFixed(2), y2=(cy+R*Math.sin(a2)).toFixed(2);
     var xi2=(cx+r*Math.cos(a2)).toFixed(2), yi2=(cy+r*Math.sin(a2)).toFixed(2);
@@ -4409,14 +4401,7 @@ function imprimerStats(classeId){
       + '<table><thead><tr><th>Classe</th><th>Moyenne générale</th><th>% réussite</th><th>Élèves évalués</th></tr></thead><tbody>'+compRows+'</tbody></table>';
   }
   var html = '<!doctype html><html><head><meta charset="utf-8"><title>Statistiques '+esc(classe.nom)+' — Trimestre '+tri+'</title><style>'
-    /* Les diagrammes SVG utilisent var(--line)/var(--ink)/var(--ink-soft) : on DOIT les définir ici,
-       sinon dans cette fenêtre d'export les traits de grille et les textes disparaissent. On force
-       aussi l'impression des couleurs (barres, pastilles) sur tous les navigateurs. */
-    + ':root{--line:#c7cedd; --ink:#1e2552; --ink-soft:#5b6687}'
-    + '*{box-sizing:border-box;margin:0;padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact}'
-    + 'html,body{-webkit-print-color-adjust:exact; print-color-adjust:exact}'
-    + 'body{font-family:Arial,Helvetica,sans-serif;color:#1e2552;padding:12mm}'
-    + 'svg{overflow:visible}'
+    + '*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;color:#1e2552;padding:12mm}'
     + 'h1{font-size:18px;margin-bottom:2px}.sub{color:#666;font-size:12px;margin-bottom:14px}'
     + '.cards{display:flex;gap:10px;margin-bottom:12px}.card{flex:1;border:1px solid #d7ddee;border-radius:10px;padding:11px}'
     + '.card .n{font-size:21px;font-weight:800}.card .l{font-size:10px;color:#666;margin-top:3px}'
