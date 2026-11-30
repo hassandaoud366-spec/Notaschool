@@ -19,53 +19,56 @@
    update live.
    ----------------------------------------------------------------*/
 :root{
-  --bg:#f3efe4;
-  --surface:#fffdf8;
-  --surface-2:#ece6d6;
-  --ink:#24231c;
-  --ink-soft:#6b6454;
-  --line:#d8cfb8;
-  --accent:#1f3b63;
-  --accent-ink:#f6f1e2;
-  --accent-soft:#e4ebf3;
-  --gold:#9c7a2e;
-  --gold-soft:#f1e6c8;
-  --good:#2d6a46;
-  --good-soft:#e2eee3;
-  --warn:#9c5420;
-  --warn-soft:#f3e4d3;
-  --danger:#8f2a2a;
-  --danger-soft:#f4e0e0;
-  --accent-2:#2e5d99;
+  /* ===== Thème « Verre Aurora » (AI futuriste) : violet → bleu, fonds clairs, cartes en verre.
+     Les bulletins et registres imprimables redonnent leur propre palette (voir bloc .sheet plus bas)
+     pour rester propres à l'impression. ===== */
+  --bg:#e9edfb;
+  --surface:#ffffff;
+  --surface-2:#eef2fc;
+  --ink:#1e2552;
+  --ink-soft:#767fb0;
+  --line:#e3e7f6;
+  --accent:#6a3ff0;
+  --accent-ink:#ffffff;
+  --accent-soft:#ece7ff;
+  --gold:#4f8cff;
+  --gold-soft:#e6efff;
+  --good:#2e9e6b;
+  --good-soft:#e3f6ec;
+  --warn:#d97a2b;
+  --warn-soft:#fcecdb;
+  --danger:#e0476b;
+  --danger-soft:#fde6ec;
+  --accent-2:#4f8cff;
   --accent-grad: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-  --radius-sm:9px; --radius-md:12px; --radius-lg:16px;
-  --shadow: 0 1px 2px rgba(36,35,28,.06), 0 8px 24px -12px rgba(36,35,28,.18);
-  --shadow-lg: 0 24px 48px -24px rgba(31,59,99,.28), 0 2px 10px rgba(31,59,99,.08);
-  --ring: 0 0 0 3px var(--accent-soft);
+  --radius-sm:10px; --radius-md:14px; --radius-lg:20px;
+  --shadow: 0 1px 2px rgba(30,37,82,.05), 0 14px 40px -20px rgba(79,100,200,.42);
+  --shadow-lg: 0 30px 60px -30px rgba(79,100,200,.5), 0 2px 10px rgba(79,100,200,.1);
+  --ring: 0 0 0 3px rgba(106,63,240,.18);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#15181d; --surface:#1c2027; --surface-2:#242933; --ink:#ece7d9; --ink-soft:#a5a190;
-    --line:#333a46; --accent:#7fa3d6; --accent-ink:#121722; --accent-soft:#232d3d;
-    --gold:#d7b96a; --gold-soft:#332a18; --good:#7fc79a; --good-soft:#1c2c21;
-    --warn:#e0a26a; --warn-soft:#2e2318; --danger:#e08a8a; --danger-soft:#2e1c1c;
-    --accent-2:#5c82b8;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
-    --shadow-lg: 0 24px 48px -24px rgba(0,0,0,.6), 0 2px 10px rgba(0,0,0,.4);
-    --ring: 0 0 0 3px var(--accent-soft);
+    --bg:#0f1230; --surface:#191e42; --surface-2:#232a56; --ink:#e9ecff; --ink-soft:#9aa2d6;
+    --line:#2d3570; --accent:#8b6cff; --accent-ink:#ffffff; --accent-soft:#2a2560;
+    --gold:#5c94ff; --gold-soft:#1d2a52; --good:#4fcf98; --good-soft:#153021;
+    --warn:#e0a26a; --warn-soft:#2e2318; --danger:#f07a9a; --danger-soft:#301426;
+    --accent-2:#5c94ff;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 40px -18px rgba(0,0,0,.65);
+    --shadow-lg: 0 30px 60px -28px rgba(0,0,0,.7), 0 2px 10px rgba(0,0,0,.45);
+    --ring: 0 0 0 3px rgba(139,108,255,.3);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#15181d; --surface:#1c2027; --surface-2:#242933; --ink:#ece7d9; --ink-soft:#a5a190;
-  --line:#333a46; --accent:#7fa3d6; --accent-ink:#121722; --accent-soft:#232d3d;
-  --gold:#d7b96a; --gold-soft:#332a18; --good:#7fc79a; --good-soft:#1c2c21;
-  --warn:#e0a26a; --warn-soft:#2e2318; --danger:#e08a8a; --danger-soft:#2e1c1c;
-  --accent-2:#5c82b8;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
-  --shadow-lg: 0 24px 48px -24px rgba(0,0,0,.6), 0 2px 10px rgba(0,0,0,.4);
-  --ring: 0 0 0 3px var(--accent-soft);
+  --bg:#0f1230; --surface:#191e42; --surface-2:#232a56; --ink:#e9ecff; --ink-soft:#9aa2d6;
+  --line:#2d3570; --accent:#8b6cff; --accent-ink:#ffffff; --accent-soft:#2a2560;
+  --gold:#5c94ff; --gold-soft:#1d2a52; --good:#4fcf98; --good-soft:#153021;
+  --warn:#e0a26a; --warn-soft:#2e2318; --danger:#f07a9a; --danger-soft:#301426;
+  --accent-2:#5c94ff;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 40px -18px rgba(0,0,0,.65);
+  --shadow-lg: 0 30px 60px -28px rgba(0,0,0,.7), 0 2px 10px rgba(0,0,0,.45);
+  --ring: 0 0 0 3px rgba(139,108,255,.3);
   color-scheme: dark;
 }
 
@@ -74,8 +77,9 @@ html,body{height:100%}
 body{
   margin:0; color:var(--ink);
   background:
-    radial-gradient(900px 500px at 92% -10%, var(--accent-soft) 0%, transparent 60%),
-    radial-gradient(700px 420px at -6% 10%, var(--gold-soft) 0%, transparent 55%),
+    radial-gradient(760px 540px at 88% -8%, rgba(124,58,237,.22), transparent 60%),
+    radial-gradient(680px 520px at -6% 6%, rgba(79,140,255,.22), transparent 60%),
+    radial-gradient(620px 520px at 50% 118%, rgba(34,200,214,.14), transparent 60%),
     var(--bg);
   background-attachment:fixed;
   font-family:"Public Sans",system-ui,sans-serif; font-size:14px; line-height:1.45;
@@ -187,7 +191,7 @@ main{flex:1; width:100%}
 .stat-card::before{content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--accent-grad)}
 .stat-icon{width:40px; height:40px; border-radius:11px; background:var(--accent-grad); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; flex:none; box-shadow:0 4px 10px -3px rgba(31,59,99,.5)}
 .stat-icon svg{width:20px; height:20px}
-.stat-icon.gold{background:linear-gradient(135deg, var(--gold) 0%, #c9a23f 100%); color:#fff; box-shadow:0 4px 10px -3px rgba(156,122,46,.5)}
+.stat-icon.gold{background:linear-gradient(135deg, #4f8cff 0%, #22b8d6 100%); color:#fff; box-shadow:0 4px 10px -3px rgba(79,140,255,.5)}
 .stat-icon.good{background:linear-gradient(135deg, var(--good) 0%, #1f8a4c 100%); color:#fff; box-shadow:0 4px 10px -3px rgba(45,106,70,.5)}
 .stat-icon.warn{background:linear-gradient(135deg, var(--warn) 0%, #c76a28 100%); color:#fff; box-shadow:0 4px 10px -3px rgba(156,84,32,.5)}
 .stat-num{font-family:"Fraunces",serif; font-weight:600; font-size:30px; line-height:1; color:var(--ink); letter-spacing:-.01em}
@@ -341,15 +345,16 @@ tr.row-absent{background:var(--warn-soft)}
 #gate .gate-status-spin{width:15px; height:15px; border:2px solid rgba(37,99,235,.25); border-top-color:var(--ns-blue); border-radius:50%; animation:gate-status-rot .7s linear infinite; flex:0 0 auto}
 @keyframes gate-status-rot{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){ #gate .gate-status-spin{animation:none} }
-/* Voile de chargement affiché par-dessus l'application pendant le téléchargement des données,
-   pour que l'écran principal apparaisse tout de suite (impression de rapidité) sans montrer une
-   application vide. Retiré dès que les données sont prêtes. */
-#appLoading{position:fixed; inset:0; z-index:5000; display:flex; align-items:center; justify-content:center; background:var(--surface,#0f1420); background:rgba(10,14,22,.72); backdrop-filter:blur(3px)}
-#appLoading .app-loading-box{display:flex; flex-direction:column; align-items:center; gap:16px; padding:28px 34px; border-radius:16px; background:rgba(20,26,40,.92); box-shadow:0 18px 48px rgba(0,0,0,.4)}
-#appLoading .app-loading-spin{width:34px; height:34px; border:3px solid rgba(120,160,235,.25); border-top-color:#5b8def; border-radius:50%; animation:app-loading-rot .75s linear infinite}
-#appLoading .app-loading-txt{font-size:14px; color:#dfe7f5; font-weight:600; letter-spacing:.01em}
+/* Écran de chargement simple et épuré : un cercle qui tourne au centre, sur fond clair, pendant
+   le téléchargement des données. L'en-tête réel reste visible (le voile commence juste en dessous,
+   sa position haute est fixée en JS d'après la hauteur de la barre). Retiré dès que les données
+   sont prêtes. */
+#appLoading{position:fixed; left:0; right:0; bottom:0; top:64px; z-index:5000; display:flex; align-items:center; justify-content:center; background:#f6f8fc}
+#appLoading .app-loading-box{display:flex; flex-direction:column; align-items:center; gap:18px}
+#appLoading .app-loading-ring{width:46px; height:46px; border-radius:50%; border:3px solid rgba(26,86,196,.16); border-top-color:var(--ns-blue,#1a56c4); animation:app-loading-rot .8s linear infinite}
+#appLoading .app-loading-cap{font-size:13px; color:#70799a; font-weight:600; letter-spacing:.02em}
 @keyframes app-loading-rot{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){ #appLoading .app-loading-spin{animation:none} }
+@media (prefers-reduced-motion: reduce){ #appLoading .app-loading-ring{animation:none} }
 #gate .gate-card-logo{
   width:82px; height:82px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center; padding:14px;
   background:linear-gradient(145deg, var(--ns-ice), #fff); box-shadow:0 0 0 1px rgba(26,86,196,.1), 0 10px 22px -10px rgba(26,86,196,.35);
@@ -575,11 +580,19 @@ tr.row-absent{background:var(--warn-soft)}
 .sheet .cline textarea[data-conseil-field="conduite"]::placeholder{color:var(--ink); opacity:1}
 .sheet .seal{width:5.1429em; height:5.1429em; border-radius:50%; border:2px solid var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center; text-align:center; font-size:0.6429em; font-weight:700; text-transform:uppercase; letter-spacing:.02em; margin:0 auto 0.5714em; opacity:.6; transform:rotate(-8deg)}
 .bilan-annuel{display:flex; gap:0.8571em; flex-wrap:wrap; margin-top:1.1429em}
-.bilan-annuel .table-wrap{flex:1; min-width:180px}
-.bilan-annuel table{min-width:0}
+.bilan-annuel .table-wrap{flex:1 1 0; min-width:160px}
 .bilan-annuel td:first-child{color:var(--ink-soft)}
 .bilan-annuel td:last-child{font-weight:700}
-.bilan-encadre td:last-child{text-align:center; border-left:1px solid var(--line)}
+/* Les 3 tableaux du bilan annuel : largeurs égales (flex:1 1 0, table à 100%), valeurs alignées à
+   GAUCHE, et surtout les étiquettes ne reviennent JAMAIS à la ligne (white-space:nowrap). La taille
+   de police du bulletin s'ajuste automatiquement pour que tout tienne sur 1 page A4. */
+.sheet .bilan-annuel{font-size:0.82em}
+.sheet .bilan-annuel table{width:100%; min-width:0}
+.sheet .bilan-annuel td{white-space:nowrap; padding:0.35em 0.5em; overflow:hidden}
+.sheet .bilan-annuel tbody td.tabnum{font-size:0.92em}
+.sheet .bilan-annuel tbody td.num{text-align:left}
+.sheet .bilan-annuel tbody td:last-child{text-align:left}
+.bilan-encadre td:last-child{border-left:1px solid var(--line)}
 .bilan-moy-rouge{color:var(--danger)}
 
 /* ---------- Registre d'appel imprimable ---------- */
@@ -710,6 +723,47 @@ tr.row-absent{background:var(--warn-soft)}
 .appel-pagefoot{font-size:calc(var(--appel-chrome, 1) * 10.5px); color:var(--ink-soft); text-align:right; margin-top:calc(var(--appel-chrome, 1) * 8px)}
 .print-only{display:none}
 .appel-date-blank{display:inline-block; border-bottom:1px solid var(--ink); width:60px; height:14px}
+
+/* =====================================================================
+   THÈME « VERRE AURORA » — effet verre dépoli sur l'interface (écran).
+   N'affecte que l'affichage à l'écran ; les surfaces imprimables (.sheet des
+   bulletins, le registre .appel-register) récupèrent leur palette claire
+   d'origine juste en dessous pour rester nettes à l'impression.
+   ===================================================================== */
+.panel{
+  background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.85);
+}
+.stat-card{
+  background:rgba(255,255,255,.58);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.85);
+}
+.modal-card, .notif-panel, .account-dropdown{
+  background:rgba(255,255,255,.80);
+  -webkit-backdrop-filter:blur(20px) saturate(1.3); backdrop-filter:blur(20px) saturate(1.3);
+}
+.field{ background:rgba(255,255,255,.45); border-color:rgba(255,255,255,.7) }
+.field input[type=text], .field input[type=number], .field input[type=date], .field input[type=email], .field input[type=tel], .field select, .field textarea{
+  background:rgba(255,255,255,.72);
+}
+.table-wrap{ background:rgba(255,255,255,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) }
+thead th{ background:rgba(236,239,251,.75) }
+.btn{ background:rgba(255,255,255,.7); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px) }
+h1,h2,h3,.display{ letter-spacing:-.01em }
+
+/* ---- Protection des documents imprimables : palette claire d'origine, sans verre ---- */
+.sheet, .appel-register{
+  --bg:#f3efe4; --surface:#fffdf8; --surface-2:#ece6d6;
+  --ink:#24231c; --ink-soft:#6b6454; --line:#d8cfb8;
+  --accent:#1f3b63; --accent-ink:#f6f1e2; --accent-soft:#e4ebf3;
+  --gold:#9c7a2e; --gold-soft:#f1e6c8;
+  --good:#2d6a46; --good-soft:#e2eee3; --warn:#9c5420; --warn-soft:#f3e4d3;
+  --danger:#8f2a2a; --danger-soft:#f4e0e0; --accent-2:#2e5d99;
+  --accent-grad:linear-gradient(135deg,#1f3b63 0%,#2e5d99 100%);
+}
+.sheet .panel, .appel-register .panel{ background:#fffdf8; -webkit-backdrop-filter:none; backdrop-filter:none; border-color:#d8cfb8 }
 
 @media print{
   @page{ size:A4; margin:12mm; }
@@ -901,7 +955,7 @@ tr.row-absent{background:var(--warn-soft)}
       </div>
     </div>
     <main><div class="content-wrap" id="content"></div></main>
-    <div id="appLoading" hidden><div class="app-loading-box"><span class="app-loading-spin"></span><span class="app-loading-txt">Chargement des données de l’école…</span></div></div>
+    <div id="appLoading" hidden><div class="app-loading-box"><span class="app-loading-ring"></span><span class="app-loading-cap">Chargement…</span></div></div>
   </div>
   <div id="printBlockNotice">Le téléchargement du bulletin en PDF est réservé à la direction (administrateur ou directeur).</div>
   <div class="modal-overlay" id="pwdModalOverlay" hidden>
@@ -1017,6 +1071,8 @@ function revealShellLoading(){
   var shell=document.getElementById('shell'); if(shell) shell.hidden=false;
   var ov=document.getElementById('appLoading'); if(ov) ov.hidden=false;
   try{ renderMeChip(); }catch(e){}
+  /* Place le voile juste sous la barre d'en-tête, quelle que soit sa hauteur (mobile/PC). */
+  try{ var tb=document.querySelector('#shell .topbar'); if(ov && tb){ ov.style.top = tb.getBoundingClientRect().height + 'px'; } }catch(e){}
 }
 /* Si une erreur survient APRÈS avoir affiché l'ossature (ex. échec du téléchargement des
    données), on revient proprement à l'écran de connexion avec le message d'erreur. */
