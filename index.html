@@ -19,56 +19,58 @@
    update live.
    ----------------------------------------------------------------*/
 :root{
-  /* ===== Thème « Verre Aurora » (AI futuriste) : violet → bleu, fonds clairs, cartes en verre.
-     Les bulletins et registres imprimables redonnent leur propre palette (voir bloc .sheet plus bas)
-     pour rester propres à l'impression. ===== */
-  --bg:#e9edfb;
-  --surface:#ffffff;
-  --surface-2:#eef2fc;
-  --ink:#1e2552;
-  --ink-soft:#767fb0;
-  --line:#e3e7f6;
-  --accent:#6a3ff0;
-  --accent-ink:#ffffff;
-  --accent-soft:#ece7ff;
-  --gold:#4f8cff;
-  --gold-soft:#e6efff;
-  --good:#2e9e6b;
-  --good-soft:#e3f6ec;
-  --warn:#d97a2b;
-  --warn-soft:#fcecdb;
-  --danger:#e0476b;
-  --danger-soft:#fde6ec;
-  --accent-2:#4f8cff;
+  /* ===== Thème « Cyber Néon » (AI futuriste, sobre) : fond sombre, accents néon cyan/violet.
+     Forcé quel que soit le mode clair/sombre du téléphone. Les bulletins et registres imprimables
+     redonnent leur propre palette claire (voir bloc .sheet plus bas) pour rester propres à l'impression. ===== */
+  --bg:#070b16;
+  --surface:#111a30;
+  --surface-2:#1a2440;
+  --ink:#e8eeff;
+  --ink-soft:#8294c2;
+  --line:#273354;
+  --accent:#38bdf8;
+  --accent-ink:#eaf4ff;
+  --accent-soft:#132743;
+  --gold:#7c93ff;
+  --gold-soft:#17224a;
+  --good:#34d399;
+  --good-soft:#0f2a22;
+  --warn:#fbbf24;
+  --warn-soft:#2c2410;
+  --danger:#fb7185;
+  --danger-soft:#2d1420;
+  --accent-2:#7c93ff;
   --accent-grad: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-  --radius-sm:10px; --radius-md:14px; --radius-lg:20px;
-  --shadow: 0 1px 2px rgba(30,37,82,.05), 0 14px 40px -20px rgba(79,100,200,.42);
-  --shadow-lg: 0 30px 60px -30px rgba(79,100,200,.5), 0 2px 10px rgba(79,100,200,.1);
-  --ring: 0 0 0 3px rgba(106,63,240,.18);
-  color-scheme: light;
+  --radius-sm:10px; --radius-md:14px; --radius-lg:18px;
+  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 16px 44px -20px rgba(0,0,0,.75);
+  --shadow-lg: 0 30px 60px -28px rgba(0,0,0,.8), 0 2px 10px rgba(0,0,0,.5);
+  --ring: 0 0 0 3px rgba(56,189,248,.22);
+  color-scheme: dark;
 }
+/* Le thème Cyber Néon est déjà sombre par défaut : on garde la même palette en mode sombre
+   du téléphone pour un rendu identique. */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0f1230; --surface:#191e42; --surface-2:#232a56; --ink:#e9ecff; --ink-soft:#9aa2d6;
-    --line:#2d3570; --accent:#8b6cff; --accent-ink:#ffffff; --accent-soft:#2a2560;
-    --gold:#5c94ff; --gold-soft:#1d2a52; --good:#4fcf98; --good-soft:#153021;
-    --warn:#e0a26a; --warn-soft:#2e2318; --danger:#f07a9a; --danger-soft:#301426;
-    --accent-2:#5c94ff;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 40px -18px rgba(0,0,0,.65);
-    --shadow-lg: 0 30px 60px -28px rgba(0,0,0,.7), 0 2px 10px rgba(0,0,0,.45);
-    --ring: 0 0 0 3px rgba(139,108,255,.3);
+    --bg:#070b16; --surface:#111a30; --surface-2:#1a2440; --ink:#e8eeff; --ink-soft:#8294c2;
+    --line:#273354; --accent:#38bdf8; --accent-ink:#eaf4ff; --accent-soft:#132743;
+    --gold:#7c93ff; --gold-soft:#17224a; --good:#34d399; --good-soft:#0f2a22;
+    --warn:#fbbf24; --warn-soft:#2c2410; --danger:#fb7185; --danger-soft:#2d1420;
+    --accent-2:#7c93ff;
+    --shadow: 0 1px 2px rgba(0,0,0,.5), 0 16px 44px -20px rgba(0,0,0,.75);
+    --shadow-lg: 0 30px 60px -28px rgba(0,0,0,.8), 0 2px 10px rgba(0,0,0,.5);
+    --ring: 0 0 0 3px rgba(56,189,248,.22);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0f1230; --surface:#191e42; --surface-2:#232a56; --ink:#e9ecff; --ink-soft:#9aa2d6;
-  --line:#2d3570; --accent:#8b6cff; --accent-ink:#ffffff; --accent-soft:#2a2560;
-  --gold:#5c94ff; --gold-soft:#1d2a52; --good:#4fcf98; --good-soft:#153021;
-  --warn:#e0a26a; --warn-soft:#2e2318; --danger:#f07a9a; --danger-soft:#301426;
-  --accent-2:#5c94ff;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 40px -18px rgba(0,0,0,.65);
-  --shadow-lg: 0 30px 60px -28px rgba(0,0,0,.7), 0 2px 10px rgba(0,0,0,.45);
-  --ring: 0 0 0 3px rgba(139,108,255,.3);
+  --bg:#070b16; --surface:#111a30; --surface-2:#1a2440; --ink:#e8eeff; --ink-soft:#8294c2;
+  --line:#273354; --accent:#38bdf8; --accent-ink:#eaf4ff; --accent-soft:#132743;
+  --gold:#7c93ff; --gold-soft:#17224a; --good:#34d399; --good-soft:#0f2a22;
+  --warn:#fbbf24; --warn-soft:#2c2410; --danger:#fb7185; --danger-soft:#2d1420;
+  --accent-2:#7c93ff;
+  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 16px 44px -20px rgba(0,0,0,.75);
+  --shadow-lg: 0 30px 60px -28px rgba(0,0,0,.8), 0 2px 10px rgba(0,0,0,.5);
+  --ring: 0 0 0 3px rgba(56,189,248,.22);
   color-scheme: dark;
 }
 
@@ -77,10 +79,12 @@ html,body{height:100%}
 body{
   margin:0; color:var(--ink);
   background:
-    radial-gradient(760px 540px at 88% -8%, rgba(124,58,237,.22), transparent 60%),
-    radial-gradient(680px 520px at -6% 6%, rgba(79,140,255,.22), transparent 60%),
-    radial-gradient(620px 520px at 50% 118%, rgba(34,200,214,.14), transparent 60%),
+    radial-gradient(640px 440px at 88% -10%, rgba(56,189,248,.12), transparent 62%),
+    radial-gradient(560px 460px at 0% 4%, rgba(124,147,255,.10), transparent 60%),
+    linear-gradient(rgba(56,120,220,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,120,220,.045) 1px, transparent 1px),
     var(--bg);
+  background-size:auto, auto, 36px 36px, 36px 36px, auto;
   background-attachment:fixed;
   font-family:"Public Sans",system-ui,sans-serif; font-size:14px; line-height:1.45;
   padding-left:max(0px, env(safe-area-inset-left, 0px));
@@ -725,32 +729,30 @@ tr.row-absent{background:var(--warn-soft)}
 .appel-date-blank{display:inline-block; border-bottom:1px solid var(--ink); width:60px; height:14px}
 
 /* =====================================================================
-   THÈME « VERRE AURORA » — effet verre dépoli sur l'interface (écran).
+   THÈME « CYBER NÉON » — interface sombre, sobre, accents néon cyan/violet.
    N'affecte que l'affichage à l'écran ; les surfaces imprimables (.sheet des
    bulletins, le registre .appel-register) récupèrent leur palette claire
    d'origine juste en dessous pour rester nettes à l'impression.
    ===================================================================== */
-.panel{
-  background:rgba(255,255,255,.62);
-  -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3);
-  border:1px solid rgba(255,255,255,.85);
-}
-.stat-card{
-  background:rgba(255,255,255,.58);
-  -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3);
-  border:1px solid rgba(255,255,255,.85);
-}
-.modal-card, .notif-panel, .account-dropdown{
-  background:rgba(255,255,255,.80);
-  -webkit-backdrop-filter:blur(20px) saturate(1.3); backdrop-filter:blur(20px) saturate(1.3);
-}
-.field{ background:rgba(255,255,255,.45); border-color:rgba(255,255,255,.7) }
-.field input[type=text], .field input[type=number], .field input[type=date], .field input[type=email], .field input[type=tel], .field select, .field textarea{
-  background:rgba(255,255,255,.72);
-}
-.table-wrap{ background:rgba(255,255,255,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) }
-thead th{ background:rgba(236,239,251,.75) }
-.btn{ background:rgba(255,255,255,.7); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px) }
+/* En-tête et bandeaux : surfaces sombres (pas de grand aplat coloré) */
+.topbar{ background:rgba(10,16,30,.9); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); box-shadow:0 2px 20px -8px rgba(0,0,0,.8) }
+body::before{ background:#070b16 }
+.view-head{ background:linear-gradient(135deg, rgba(26,36,64,.85), rgba(17,26,48,.85)); border:1px solid var(--line); box-shadow:0 18px 40px -24px rgba(0,0,0,.8) }
+.view-head h1{ background:linear-gradient(90deg,#38bdf8,#a78bfa); -webkit-background-clip:text; background-clip:text; color:transparent }
+.view-head p{ color:var(--ink-soft); opacity:1 }
+.brand-mark{ background:var(--surface-2); box-shadow:0 0 0 1px var(--line), 0 0 18px -4px rgba(56,189,248,.4) }
+/* Cartes & panneaux : verre sombre, fine bordure, légère lueur néon en haut */
+.panel{ background:rgba(20,30,54,.72); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border:1px solid var(--line) }
+.stat-card{ background:rgba(20,30,54,.68); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); border:1px solid var(--line) }
+.stat-num{ color:var(--ink) }
+.modal-card, .notif-panel, .account-dropdown{ background:rgba(16,24,44,.95); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); border:1px solid var(--line) }
+.field{ background:rgba(10,16,30,.5); border-color:var(--line) }
+.field input[type=text], .field input[type=number], .field input[type=date], .field input[type=email], .field input[type=tel], .field select, .field textarea,
+td input[type=text], td input[type=date], td input[type=number], td select, textarea.code{ background:rgba(9,14,28,.75); color:var(--ink); border-color:var(--line) }
+.table-wrap{ background:rgba(20,30,54,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) }
+thead th{ background:rgba(26,36,64,.9) }
+tbody tr:hover{ background:rgba(56,189,248,.06) }
+.btn:not(.btn-primary){ background:rgba(26,36,64,.7); color:var(--ink); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px) }
 h1,h2,h3,.display{ letter-spacing:-.01em }
 
 /* ---- Protection des documents imprimables : palette claire d'origine, sans verre ---- */
@@ -762,8 +764,36 @@ h1,h2,h3,.display{ letter-spacing:-.01em }
   --good:#2d6a46; --good-soft:#e2eee3; --warn:#9c5420; --warn-soft:#f3e4d3;
   --danger:#8f2a2a; --danger-soft:#f4e0e0; --accent-2:#2e5d99;
   --accent-grad:linear-gradient(135deg,#1f3b63 0%,#2e5d99 100%);
+  /* couleur de texte explicite : le document imprimable ne doit PAS hériter du texte clair
+     du thème sombre ; il garde son texte sombre d'origine sur fond blanc. Les éléments qui
+     fixent déjà leur couleur (navy, rouge, gris) la conservent. */
+  color:var(--ink); background:var(--surface);
 }
-.sheet .panel, .appel-register .panel{ background:#fffdf8; -webkit-backdrop-filter:none; backdrop-filter:none; border-color:#d8cfb8 }
+/* Les <table> réinitialisent parfois leur couleur sous color-scheme:dark : on la refixe sombre
+   sur l'élément table (les cellules héritent ; celles qui fixent une couleur, ex. rouge, la gardent). */
+.sheet table, .appel-register table{ color:var(--ink) }
+/* On neutralise aussi les effets « verre sombre » du thème qui, codés en dur, fuiraient dans les
+   documents imprimables : on rétablit des fonds clairs/transparents et du texte sombre. */
+.sheet .panel, .appel-register .panel{ background:#fffdf8; -webkit-backdrop-filter:none; backdrop-filter:none; border-color:var(--line) }
+.sheet .table-wrap, .appel-register .table-wrap{ background:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; border-color:var(--line) }
+.sheet thead th, .appel-register thead th{ background:var(--surface-2) }
+.sheet tbody tr:hover, .appel-register tbody tr:hover{ background:transparent }
+.sheet .field, .appel-register .field{ background:var(--bg); border-color:var(--line) }
+.sheet input, .sheet select, .sheet textarea,
+.appel-register input, .appel-register select, .appel-register textarea{ background:var(--surface); color:var(--ink); border-color:var(--line) }
+.sheet .btn:not(.btn-primary), .appel-register .btn:not(.btn-primary){ background:var(--surface); color:var(--ink) }
+
+/* ---- Module Statistiques : diagrammes & mise en page ---- */
+.stat-chart{overflow-x:auto; padding:4px 0}
+.stat-split{display:flex; gap:22px; align-items:center; flex-wrap:wrap}
+.stat-donut{flex:none}
+.stat-split-info{flex:1; min-width:200px}
+.stat-legend{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:8px}
+.stat-legend-item{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--ink)}
+.stat-legend-dot{width:12px; height:12px; border-radius:4px; flex:none}
+.stat-two{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.stat-sub{font-size:12px; font-weight:700; color:var(--accent); margin-bottom:6px}
+@media (max-width:720px){ .stat-two{grid-template-columns:1fr} }
 
 @media print{
   @page{ size:A4; margin:12mm; }
@@ -1942,7 +1972,8 @@ var ICONS = {
   bulletins:'<svg viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 3v4h4M9 13h6M9 17h6M9 9h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   utilisateurs:'<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 20c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15.5 4.5a3 3 0 0 1 0 5.8M17.5 20c-.5-2.6-1.8-4.3-3.9-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   journal:'<svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11l3 3v13H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10h7M9 14h7M9 18h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-  conseils:'<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M9 4v16M3 14h18" stroke="currentColor" stroke-width="1.6"/></svg>'
+  conseils:'<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M9 4v16M3 14h18" stroke="currentColor" stroke-width="1.6"/></svg>',
+  stats:'<svg viewBox="0 0 24 24" fill="none"><path d="M4 20V4M20 20H4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="7" y="12" width="3" height="5" rx="0.6" fill="currentColor"/><rect x="12" y="8" width="3" height="9" rx="0.6" fill="currentColor"/><rect x="17" y="10" width="3" height="7" rx="0.6" fill="currentColor"/></svg>'
 };
 var TABS = [
   {id:"etablissement", label:"Établissement"},
@@ -1958,6 +1989,7 @@ var TABS = [
   {id:"historique", label:"Historique absences", hideFor:['secretaire']},
   {id:"bulletins", label:"Bulletins"},
   {id:"conseils", label:"Conseils de classe", hideFor:['surveillant','secretaire']},
+  {id:"stats", label:"Statistiques", hideFor:['enseignant','surveillant','secretaire']},
   {id:"utilisateurs", label:"Utilisateurs", adminOnly:true},
   {id:"journal", label:"Journal d'activité", adminOnly:true}
 ];
@@ -2168,6 +2200,7 @@ function renderContent(){
     case 'historique': el.innerHTML = !isSecretaire() ? (readOnlyBanner() + viewHistoriqueAbsences()) : ''; break;
     case 'bulletins': el.innerHTML = readOnlyBanner() + viewBulletins(); break;
     case 'conseils': el.innerHTML = (!isSurveillant() && !isSecretaire()) ? (readOnlyBanner() + viewConseilsClasse()) : ''; break;
+    case 'stats': el.innerHTML = canManageUsers() ? viewStatistiques() : ''; break;
     case 'utilisateurs': el.innerHTML = canManageUsers() ? viewUtilisateurs() : ''; break;
     case 'journal': el.innerHTML = canManageUsers() ? viewJournalActivite() : ''; break;
     default: el.innerHTML = "";
@@ -4115,6 +4148,240 @@ function conseilTableHtml(data){
     + '</tr></tfoot>';
   return '<table class="conseil-table"><colgroup>'+cols+'</colgroup>'+thead+tbody+tfoot+'</table>';
 }
+/* ============================================================================
+   MODULE « Statistiques et analyse des performances scolaires »
+   Réservé à l'administrateur et au directeur. 100% basé sur les notes réellement
+   enregistrées : on réutilise EXACTEMENT les fonctions de calcul existantes
+   (statsGenerale, statsMatiere, moyenne) pour que tout colle aux bulletins.
+   - Notes manquantes exclues (null) ; on ne mélange jamais classes ni niveaux.
+   - Moyenne de classe ≠ moyenne individuelle (on distingue bien les deux).
+   - AUCUNE donnée, formule ou fonctionnalité existante n'est modifiée (lecture seule).
+   ============================================================================ */
+var STAT_COLS = ['#6a3ff0','#4f8cff','#22b8d6','#2e9e6b','#d97a2b','#e0476b','#8b5cf6','#0ea5e9','#14b8a6','#f59e0b','#ec4899','#64748b'];
+
+/* Statistiques d'une classe pour un trimestre donné (toutes issues des vraies notes). */
+function statsClasse(classeId, tri){
+  var eleves = elevesDe(classeId);
+  var mats = matieresDe(classeId);
+  var gen = statsGenerale(classeId, tri);
+  var valides = eleves.map(function(e){ return gen.generales[e.id]; }).filter(function(v){ return v!=null; });
+  var avecMoy = valides.filter(function(v){ return v>=10; }).length;
+  var sansMoy = valides.filter(function(v){ return v<10; }).length;
+  var pct = valides.length ? Math.round(avecMoy/valides.length*100) : null;
+  var parMat = mats.map(function(m){
+    var sm = statsMatiere(classeId, m.id, tri);
+    var vals = eleves.map(function(e){ return sm.moyennes[e.id]; }).filter(function(v){ return v!=null; });
+    var reussite = vals.filter(function(v){ return v>=10; }).length;
+    return {
+      id:m.id, nom:m.nom,
+      moyClasse: sm.moyenneClasse,
+      meilleure: vals.length ? Math.max.apply(null, vals) : null,
+      plusFaible: vals.length ? Math.min.apply(null, vals) : null,
+      nbEval: vals.length,
+      pctReussite: vals.length ? Math.round(reussite/vals.length*100) : null
+    };
+  });
+  return { eleves:eleves, mats:mats, moyenneClasse:gen.moyenneClasse, nbValides:valides.length, avecMoy:avecMoy, sansMoy:sansMoy, pctReussite:pct, parMat:parMat };
+}
+
+/* --- Diagrammes en SVG (aucune librairie externe) --- */
+function svgBarChart(items, opts){
+  opts = opts||{};
+  var W = opts.width||660, H = opts.height||210;
+  var padL=opts.pct?38:34, padB=42, padT=18, padR=10;
+  var innerW = W-padL-padR, innerH = H-padT-padB;
+  var dataMax = Math.max.apply(null, items.map(function(i){ return i.value==null?0:i.value; }).concat([0]));
+  var max = opts.maxFixed || Math.max(dataMax*1.12, opts.pct?10:1);
+  if(opts.pct) max = 100;
+  var n = items.length||1;
+  /* Barres fines : largeur plafonnée (jamais énormes même avec peu de colonnes),
+     groupe centré dans la zone. */
+  var maxBarW = opts.maxBarW || 46;
+  var gap = Math.max(14, innerW*0.03);
+  var bw = Math.min(maxBarW, (innerW - gap*(n-1))/n);
+  var groupW = n*bw + (n-1)*gap;
+  var startX = padL + (innerW - groupW)/2;
+  var ticks = opts.ticks||4, grid='', i;
+  for(i=0;i<=ticks;i++){
+    var gy = padT + innerH - (innerH*i/ticks);
+    var val = max*i/ticks;
+    grid += '<line x1="'+padL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+gy.toFixed(1)+'" stroke="var(--line)" stroke-width="1" stroke-dasharray="'+(i===0?'0':'2 4')+'"/>';
+    grid += '<text x="'+(padL-6)+'" y="'+(gy+3).toFixed(1)+'" text-anchor="end" font-size="8.5" fill="var(--ink-soft)">'+(opts.pct?Math.round(val)+'%':(Math.round(val*10)/10))+'</text>';
+  }
+  var r = Math.min(5, bw/2);
+  var bars = items.map(function(it, idx){
+    var x = startX + idx*(bw+gap);
+    var v = it.value==null?0:it.value;
+    var bh = max? innerH*(v/max) : 0;
+    var y = padT + innerH - bh;
+    var col = it.color || opts.color || 'var(--accent)';
+    var valTxt = it.value==null ? '—' : (opts.pct? Math.round(it.value)+'%' : fmt(it.value));
+    var lbl = esc((it.label||'').length>11 ? (it.label.slice(0,10)+'…') : (it.label||''));
+    /* coins arrondis seulement en haut de la barre */
+    var path = bh>r
+      ? 'M'+x.toFixed(1)+' '+(y+bh).toFixed(1)+' L'+x.toFixed(1)+' '+(y+r).toFixed(1)+' Q'+x.toFixed(1)+' '+y.toFixed(1)+' '+(x+r).toFixed(1)+' '+y.toFixed(1)+' L'+(x+bw-r).toFixed(1)+' '+y.toFixed(1)+' Q'+(x+bw).toFixed(1)+' '+y.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(y+r).toFixed(1)+' L'+(x+bw).toFixed(1)+' '+(y+bh).toFixed(1)+' Z'
+      : '';
+    return (path? '<path d="'+path+'" fill="'+col+'"/>' : '')
+      + '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(y-5).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">'+valTxt+'</text>'
+      + '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-padB+14)+'" text-anchor="middle" font-size="9" fill="var(--ink-soft)">'+lbl+'</text>';
+  }).join('');
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:100%;height:auto;display:block">'+grid+bars+'</svg>';
+}
+function svgDonut(parts, centerLabel){
+  var total = parts.reduce(function(a,p){ return a+(p.value||0); }, 0);
+  var R=64, r=50, cx=78, cy=78;
+  if(!total){
+    return '<svg viewBox="0 0 156 156" width="140" height="140"><circle cx="78" cy="78" r="57" fill="none" stroke="var(--line)" stroke-width="14"/><text x="78" y="82" text-anchor="middle" font-size="11" fill="var(--ink-soft)">Aucune note</text></svg>';
+  }
+  var ang=-Math.PI/2, segs='';
+  parts.forEach(function(p){
+    if(!p.value) return;
+    var frac=p.value/total, a2=ang+frac*2*Math.PI, large=frac>0.5?1:0;
+    var x1=(cx+R*Math.cos(ang)).toFixed(2), y1=(cy+R*Math.sin(ang)).toFixed(2);
+    var x2=(cx+R*Math.cos(a2)).toFixed(2), y2=(cy+R*Math.sin(a2)).toFixed(2);
+    var xi2=(cx+r*Math.cos(a2)).toFixed(2), yi2=(cy+r*Math.sin(a2)).toFixed(2);
+    var xi1=(cx+r*Math.cos(ang)).toFixed(2), yi1=(cy+r*Math.sin(ang)).toFixed(2);
+    segs += '<path d="M'+x1+' '+y1+' A'+R+' '+R+' 0 '+large+' 1 '+x2+' '+y2+' L'+xi2+' '+yi2+' A'+r+' '+r+' 0 '+large+' 0 '+xi1+' '+yi1+' Z" fill="'+p.color+'"/>';
+    ang=a2;
+  });
+  var pct0 = Math.round((parts[0].value/total)*100);
+  return '<svg viewBox="0 0 156 156" width="140" height="140">'+segs
+    + '<text x="78" y="76" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">'+pct0+'%</text>'
+    + '<text x="78" y="95" text-anchor="middle" font-size="9" fill="var(--ink-soft)">'+esc(centerLabel||'')+'</text></svg>';
+}
+function statLegend(parts){
+  return '<div class="stat-legend">'+parts.map(function(p){
+    return '<span class="stat-legend-item"><span class="stat-legend-dot" style="background:'+p.color+'"></span>'+esc(p.label)+' : <b>'+p.value+'</b></span>';
+  }).join('')+'</div>';
+}
+
+function viewStatistiques(){
+  var classes = clasesTriees();
+  var classeId = ui.classeFiltre || (classes[0] && classes[0].id) || "";
+  var classe = cache.classes.find(function(c){ return c.id===classeId; });
+  var classeOpts = classes.map(function(c){ return '<option value="'+c.id+'"'+(c.id===classeId?' selected':'')+'>'+esc(c.nom)+'</option>'; }).join('');
+  var tri = ui.trimestre;
+  var triOpts = [1,2,3].map(function(n){ return '<option value="'+n+'"'+(n===tri?' selected':'')+'>Trimestre '+n+'</option>'; }).join('');
+
+  var head = '<div class="view-head"><div><h1>Statistiques &amp; performances</h1><p>Analyse des résultats réellement enregistrés : moyennes, taux de réussite, comparaison des matières, des classes et des trimestres. Lecture seule — aucune note n’est modifiée.</p></div></div>'
+    + '<div class="panel"><div class="field-grid">'
+      + '<div class="field"><label>Niveau / Classe</label><select id="statClasse">'+classeOpts+'</select></div>'
+      + '<div class="field"><label>Trimestre</label><select id="statTrimestre">'+triOpts+'</select></div>'
+      + (classeId ? '<div class="field" style="align-self:end"><button type="button" class="btn btn-sm btn-primary" data-action="print-stats" data-classe="'+classeId+'">Imprimer / Exporter (PDF)</button></div>' : '')
+    + '</div></div>';
+
+  if(classes.length===0) return head + '<div class="panel"><div class="empty">Créez d’abord une classe.</div></div>';
+  if(!classeId) return head + '<div class="panel"><div class="empty">Sélectionnez une classe.</div></div>';
+
+  var S = statsClasse(classeId, tri);
+  if(S.eleves.length===0) return head + '<div class="panel"><div class="empty">Aucun élève dans cette classe.</div></div>';
+  if(S.mats.length===0) return head + '<div class="panel"><div class="empty">Aucune matière configurée pour cette classe.</div></div>';
+  if(S.nbValides===0) return head + '<div class="panel"><div class="empty">Aucune note saisie pour ce trimestre dans cette classe.</div></div>';
+
+  /* 1) Cartes synthèse (de la CLASSE, pas d'un élève) */
+  var cards = '<div class="stat-grid">'
+    + '<div class="stat-card"><div class="stat-icon">'+ICONS.notes+'</div><div class="stat-num">'+(S.moyenneClasse==null?'—':fmt(S.moyenneClasse))+'</div><div class="stat-label">Moyenne générale de la classe</div></div>'
+    + '<div class="stat-card"><div class="stat-icon good">'+ICONS.eleves+'</div><div class="stat-num">'+(S.pctReussite==null?'—':S.pctReussite+'%')+'</div><div class="stat-label">Élèves ayant la moyenne (≥ 10)</div></div>'
+    + '<div class="stat-card"><div class="stat-icon gold">'+ICONS.classes+'</div><div class="stat-num">'+S.nbValides+'</div><div class="stat-label">Élèves évalués</div></div>'
+    + '<div class="stat-card"><div class="stat-icon warn">'+ICONS.matieres+'</div><div class="stat-num">'+S.mats.length+'</div><div class="stat-label">Matières évaluées</div></div>'
+    + '</div>';
+
+  /* 2) Répartition ≥10 / <10 (donut) */
+  var donutParts = [ {label:'Ont la moyenne', value:S.avecMoy, color:'#2e9e6b'}, {label:'N’ont pas la moyenne', value:S.sansMoy, color:'#e0476b'} ];
+  var repartition = '<div class="panel"><h2>Répartition des élèves — '+esc(classe?classe.nom:'')+' · Trimestre '+tri+'</h2>'
+    + '<div class="stat-split"><div class="stat-donut">'+svgDonut(donutParts, '≥ 10/20')+'</div>'
+    + '<div class="stat-split-info">'+statLegend(donutParts)
+    + '<p class="hint">Sur <b>'+S.nbValides+'</b> élève(s) évalué(s), <b>'+S.avecMoy+'</b> ont la moyenne et <b>'+S.sansMoy+'</b> ne l’ont pas.</p></div></div></div>';
+
+  /* 3) Moyennes par matière (barres) + tableau détaillé */
+  var matBars = S.parMat.map(function(m, i){ return {label:m.nom, value:m.moyClasse, color:STAT_COLS[i%STAT_COLS.length]}; });
+  var chartMoy = '<div class="panel"><h2>Moyenne de la classe par matière</h2><div class="stat-chart">'+svgBarChart(matBars, {maxFixed:20, ticks:4})+'</div></div>';
+
+  var rows = S.parMat.map(function(m){
+    var tone = m.moyClasse==null?'':(m.moyClasse>=10?'pill-good':'pill-warn');
+    return '<tr><td style="font-weight:600">'+esc(m.nom)+'</td>'
+      + '<td class="tabnum">'+(m.moyClasse==null?'—':'<span class="pill '+tone+'">'+fmt(m.moyClasse)+'</span>')+'</td>'
+      + '<td class="tabnum">'+(m.meilleure==null?'—':fmt(m.meilleure))+'</td>'
+      + '<td class="tabnum">'+(m.plusFaible==null?'—':fmt(m.plusFaible))+'</td>'
+      + '<td class="tabnum">'+(m.pctReussite==null?'—':m.pctReussite+'%')+'</td>'
+      + '<td class="tabnum">'+m.nbEval+'</td></tr>';
+  }).join('');
+  var tableMat = '<div class="panel"><h2>Détail par matière</h2><div class="table-wrap"><table>'
+    + '<thead><tr><th>Matière</th><th>Moy. classe</th><th>Meilleure</th><th>Plus faible</th><th>% réussite</th><th>Nb évalués</th></tr></thead>'
+    + '<tbody>'+rows+'</tbody></table></div></div>';
+
+  /* 4) Taux de réussite par matière (barres %) */
+  var reussiteBars = S.parMat.map(function(m,i){ return {label:m.nom, value:m.pctReussite, color:(m.pctReussite!=null&&m.pctReussite>=50)?'#2e9e6b':'#e0476b'}; });
+  var chartReussite = '<div class="panel"><h2>Taux de réussite par matière (≥ 10/20)</h2><div class="stat-chart">'+svgBarChart(reussiteBars, {pct:true, ticks:4})+'</div></div>';
+
+  /* 5) Évolution T1 → T2 → T3 (moyenne générale + taux de réussite de la classe) */
+  var evoMoy=[], evoPct=[];
+  [1,2,3].forEach(function(t){
+    var st = statsClasse(classeId, t);
+    evoMoy.push({label:'Trim. '+t, value:st.moyenneClasse, color:STAT_COLS[t-1]});
+    evoPct.push({label:'Trim. '+t, value:st.pctReussite, color:STAT_COLS[t-1]});
+  });
+  var evolution = '<div class="panel"><h2>Évolution sur l’année — '+esc(classe?classe.nom:'')+'</h2>'
+    + '<div class="stat-two"><div><div class="stat-sub">Moyenne générale de la classe</div>'+svgBarChart(evoMoy, {maxFixed:20, ticks:4, width:320})+'</div>'
+    + '<div><div class="stat-sub">Taux de réussite (≥ 10)</div>'+svgBarChart(evoPct, {pct:true, ticks:4, width:320})+'</div></div></div>';
+
+  /* 6) Comparaison des classes du même niveau (si plusieurs) */
+  var comparaison = '';
+  var niveau = classe && classe.niveau;
+  var groupe = classes.filter(function(c){ return niveau ? c.niveau===niveau : true; });
+  if(groupe.length>1){
+    var compBars = groupe.map(function(c,i){ var st=statsClasse(c.id, tri); return {label:c.nom, value:st.moyenneClasse, color:STAT_COLS[i%STAT_COLS.length], _c:c, _st:st}; });
+    var compRows = compBars.slice().sort(function(a,b){ return (b.value||-1)-(a.value||-1); }).map(function(b){
+      return '<tr><td style="font-weight:600">'+esc(b._c.nom)+'</td><td class="tabnum">'+(b.value==null?'—':fmt(b.value))+'</td><td class="tabnum">'+(b._st.pctReussite==null?'—':b._st.pctReussite+'%')+'</td><td class="tabnum">'+b._st.nbValides+'</td></tr>';
+    }).join('');
+    comparaison = '<div class="panel"><h2>Comparaison des classes'+(niveau?' — niveau '+esc(niveau):'')+' · Trimestre '+tri+'</h2>'
+      + '<div class="stat-chart">'+svgBarChart(compBars.map(function(b){return {label:b.label,value:b.value,color:b.color};}), {maxFixed:20, ticks:4})+'</div>'
+      + '<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Classe</th><th>Moyenne générale</th><th>% réussite</th><th>Élèves évalués</th></tr></thead><tbody>'+compRows+'</tbody></table></div></div>';
+  }
+
+  return head + cards + repartition + chartMoy + tableMat + chartReussite + evolution + comparaison;
+}
+
+/* Impression / export PDF (pop-up autonome, A4 portrait) — mêmes chiffres réels. */
+function imprimerStats(classeId){
+  var classe = cache.classes.find(function(c){ return c.id===classeId; });
+  if(!classe) return;
+  var tri = ui.trimestre;
+  var S = statsClasse(classeId, tri);
+  if(S.nbValides===0){ alert('Aucune note saisie pour ce trimestre dans cette classe.'); return; }
+  var win = window.open('', '_blank');
+  if(!win){ alert('Autorisez les fenêtres pop-up pour exporter les statistiques.'); return; }
+  var school = cache.school||{};
+  var matBars = S.parMat.map(function(m,i){ return {label:m.nom, value:m.moyClasse, color:STAT_COLS[i%STAT_COLS.length]}; });
+  var donutParts = [ {label:'Ont la moyenne', value:S.avecMoy, color:'#2e9e6b'}, {label:'N’ont pas la moyenne', value:S.sansMoy, color:'#e0476b'} ];
+  var rows = S.parMat.map(function(m){
+    return '<tr><td class="l">'+esc(m.nom)+'</td><td>'+(m.moyClasse==null?'—':fmt(m.moyClasse))+'</td><td>'+(m.meilleure==null?'—':fmt(m.meilleure))+'</td><td>'+(m.plusFaible==null?'—':fmt(m.plusFaible))+'</td><td>'+(m.pctReussite==null?'—':m.pctReussite+'%')+'</td><td>'+m.nbEval+'</td></tr>';
+  }).join('');
+  var html = '<!doctype html><html><head><meta charset="utf-8"><title>Statistiques '+esc(classe.nom)+' — Trimestre '+tri+'</title><style>'
+    + '*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;color:#1e2552;padding:14mm}'
+    + 'h1{font-size:18px;margin-bottom:2px}.sub{color:#666;font-size:12px;margin-bottom:14px}'
+    + '.cards{display:flex;gap:10px;margin-bottom:16px}.card{flex:1;border:1px solid #d7ddee;border-radius:10px;padding:12px}'
+    + '.card .n{font-size:22px;font-weight:800}.card .l{font-size:10.5px;color:#666;margin-top:3px}'
+    + '.row2{display:flex;gap:18px;align-items:center;margin-bottom:16px}'
+    + 'table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}th,td{border:1px solid #000;padding:5px 7px;text-align:center}th{background:#ececec}td.l{text-align:left;font-weight:600}'
+    + 'h2{font-size:13px;margin:14px 0 6px;color:#3a2f9e}@media print{body{padding:0}}'
+    + '.leg{font-size:11px}.leg span{display:inline-flex;align-items:center;gap:5px;margin-right:12px}.dot{width:10px;height:10px;border-radius:3px;display:inline-block}'
+    + '</style></head><body>'
+    + '<h1>'+esc(school.nom||'Établissement')+' — Statistiques</h1>'
+    + '<div class="sub">Classe <b>'+esc(classe.nom)+'</b> · Trimestre '+tri+' · Année '+esc(school.anneeScolaire||'')+'</div>'
+    + '<div class="cards"><div class="card"><div class="n">'+(S.moyenneClasse==null?'—':fmt(S.moyenneClasse))+'</div><div class="l">Moyenne générale classe</div></div>'
+    + '<div class="card"><div class="n">'+(S.pctReussite==null?'—':S.pctReussite+'%')+'</div><div class="l">Élèves ayant la moyenne</div></div>'
+    + '<div class="card"><div class="n">'+S.nbValides+'</div><div class="l">Élèves évalués</div></div>'
+    + '<div class="card"><div class="n">'+S.mats.length+'</div><div class="l">Matières</div></div></div>'
+    + '<h2>Répartition des élèves</h2><div class="row2">'+svgDonut(donutParts,'≥ 10/20')
+    + '<div class="leg"><span><span class="dot" style="background:#2e9e6b"></span>Ont la moyenne : <b>'+S.avecMoy+'</b></span><span><span class="dot" style="background:#e0476b"></span>N’ont pas : <b>'+S.sansMoy+'</b></span></div></div>'
+    + '<h2>Moyenne de la classe par matière</h2>'+svgBarChart(matBars, {maxFixed:20, ticks:4, width:700})
+    + '<h2>Détail par matière</h2><table><thead><tr><th>Matière</th><th>Moy. classe</th><th>Meilleure</th><th>Plus faible</th><th>% réussite</th><th>Nb évalués</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    + '<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script>'
+    + '</body></html>';
+  win.document.write(html); win.document.close();
+}
+
 function viewConseilsClasse(){
   var classes = clasesTriees();
   var classeId = ui.classeFiltre || (classes[0] && classes[0].id) || "";
@@ -4849,6 +5116,9 @@ document.addEventListener('click', function(e){
   else if(action === 'print-conseil-classe'){
     imprimerConseilClasse(t.dataset.classe);
   }
+  else if(action === 'print-stats'){
+    imprimerStats(t.dataset.classe);
+  }
   else if(action === 'parmat-piece-retirer'){
     var idPR = t.dataset.eleve;
     if(appelMatSaisie[idPR]) appelMatSaisie[idPR].piece = null;
@@ -4964,8 +5234,8 @@ document.addEventListener('change', function(e){
   if(t.id === 'absDashDateFin'){ui.absDashDateFin=t.value;saveUi();render();return;}
   if(t.id === 'absDashTrimestre'){ui.absDashTrimestre=t.value;saveUi();render();return;}
   if(t.id === 'absDashJustifiee'){ui.absDashJustifiee=t.value;saveUi();render();return;}
-  if(t.id === 'filtreClasseEleves' || t.id==='filtreClasseMatieres' || t.id==='notesClasse' || t.id==='bulletinClasse' || t.id==='conseilClasse'){ ui.classeFiltre = t.value; saveUi(); render(); return; }
-  if(t.id === 'conseilTrimestre'){ ui.trimestre = parseInt(t.value,10); saveUi(); render(); return; }
+  if(t.id === 'filtreClasseEleves' || t.id==='filtreClasseMatieres' || t.id==='notesClasse' || t.id==='bulletinClasse' || t.id==='conseilClasse' || t.id==='statClasse'){ ui.classeFiltre = t.value; saveUi(); render(); return; }
+  if(t.id === 'conseilTrimestre' || t.id==='statTrimestre'){ ui.trimestre = parseInt(t.value,10); saveUi(); render(); return; }
   if(t.id === 'archiveSearch'){ ui.archiveQuery = t.value; saveUi(); render(); return; }
   if(t.id === 'passageClasseSource'){ ui.passageClasseSource = t.value; passageState = {}; saveUi(); render(); return; }
   if(t.dataset.passageStatut){
