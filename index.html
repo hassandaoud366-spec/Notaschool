@@ -1538,6 +1538,25 @@ function handleWriteError(err){
   console.error('Supabase write error:',err);
   showToast('error', 'Enregistrement impossible : '+(err&&err.message?err.message:'vérifiez les droits Supabase et votre connexion.'));
 }
+/* ================= SAUVEGARDE AUTOMATIQUE =================
+   À chaque enregistrement réussi, on garde une COPIE DATÉE des données dans la table
+   notaschool_backups (séparée de notaschool_data). Un trigger côté base ne conserve que les 40
+   dernières copies par établissement. Objectif : pouvoir revenir à une version précédente — plus
+   rien ne peut être perdu définitivement. La sauvegarde est "best-effort" : si elle échoue, elle ne
+   gêne JAMAIS l'enregistrement normal. Limitée à 1 copie / 2 min par établissement. */
+var lastBackupAt = {};
+function snapshotBackup(key, payload){
+  try{
+    if(!supabase || !key) return;
+    if(payloadEstVide(payload)) return;                       // ne jamais sauvegarder du vide
+    var now = Date.now();
+    if(lastBackupAt[key] && (now - lastBackupAt[key]) < 120000) return; // max 1 copie / 2 min
+    lastBackupAt[key] = now;
+    supabase.from('notaschool_backups').insert({ school_key:key, payload:payload })
+      .then(function(res){ if(res && res.error){ lastBackupAt[key]=0; console.warn('Sauvegarde auto: échec', res.error.message); } })
+      .catch(function(e){ lastBackupAt[key]=0; console.warn('Sauvegarde auto: exception', e); });
+  }catch(e){ console.warn('Sauvegarde auto: exception', e); }
+}
 function persistPayload(){
   /* saveQueue sérialise les écritures (chaque appel attend la précédente) et NE DOIT JAMAIS
      rester bloquée en échec : elle avale ses propres erreurs (via handleWriteError, qui affiche
@@ -1566,10 +1585,12 @@ function persistPayload(){
     showToast('error', 'Enregistrement bloqué : la base est vide alors que des données existaient. Pour éviter toute perte, rien n’a été écrit. Rechargez la page.');
     return Promise.reject(new Error('Écriture vide bloquée (protection)'));
   }
+  var targetKey = etablissementActif;
   flashSync('busy','Enregistrement…');
   var thisWrite = saveQueue.then(async function(){
-    var res=await supabase.from('notaschool_data').upsert({school_key:etablissementActif,payload:payload,updated_at:new Date().toISOString()},{onConflict:'school_key'});
+    var res=await supabase.from('notaschool_data').upsert({school_key:targetKey,payload:payload,updated_at:new Date().toISOString()},{onConflict:'school_key'});
     if(res.error) throw res.error; flashSync('ok','Synchronisé');
+    snapshotBackup(targetKey, payload);
   });
   saveQueue = thisWrite.catch(function(err){ handleWriteError(err); });
   return thisWrite;
